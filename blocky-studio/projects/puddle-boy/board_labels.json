@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 2.97,
+  "line": "In this world, every puddle shows you tomorrow.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 2,
+  "id": "02_sky",
+  "t": 2.97,
+  "dur": 2.17,
+  "line": "Not the sky. Tomorrow.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 3,
+  "id": "03_check",
+  "t": 5.13,
+  "dur": 2.9,
+  "line": "You see, kids check the puddles before school.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 4,
+  "id": "04_hair",
+  "t": 8.03,
+  "dur": 1.4,
+  "line": "A boy sees a haircut.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 5,
+  "id": "05_test",
+  "t": 9.43,
+  "dur": 1.8,
+  "line": "A girl sees a spelling test.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 6,
+  "id": "06_bed",
+  "t": 11.23,
+  "dur": 2.67,
+  "line": "The baker sees a burnt loaf and stays in bed.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 7,
+  "id": "07_rule",
+  "t": 13.9,
+  "dur": 1.47,
+  "line": "And there's only one rule.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 8,
+  "id": "08_look",
+  "t": 15.37,
+  "dur": 2.57,
+  "line": "You can look, but you can't change what you see.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 9,
+  "id": "09_weird",
+  "t": 17.93,
+  "dur": 1.43,
+  "line": "But here's the weird part.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, whip-in, push-in 51 %"
+ },
+ {
+  "n": 10,
+  "id": "10_empty",
+  "t": 19.37,
+  "dur": 3.93,
+  "line": "My puddles are empty. Just grey sky and my own boots.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 11,
+  "id": "11_boots",
+  "t": 23.3,
+  "dur": 2.3,
+  "line": "I always wear boots, even in summer.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 12,
+  "id": "12_fountain",
+  "t": 25.6,
+  "dur": 1.83,
+  "line": "I hold my breath past the fountain.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 13,
+  "id": "13_stones",
+  "t": 27.43,
+  "dur": 1.8,
+  "line": "I know every dry stone in this town.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 14,
+  "id": "14_name",
+  "t": 29.23,
+  "dur": 2.07,
+  "line": "The kids call me Dry Foot.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 15,
+  "id": "15_notom",
+  "t": 31.3,
+  "dur": 2.2,
+  "line": "They say I don't have a tomorrow.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 16,
+  "id": "16_bramcap",
+  "t": 33.5,
+  "dur": 2.47,
+  "line": "Bram says he's going to be captain of the guard.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 17,
+  "id": "17_seen",
+  "t": 35.97,
+  "dur": 2.6,
+  "line": "He's seen it. Everyone has seen something.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 18,
+  "id": "18_dad1",
+  "t": 38.57,
+  "dur": 1.9,
+  "line": "Dad always says one thing.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 19,
+  "id": "19_dad2",
+  "t": 40.47,
+  "dur": 2.37,
+  "line": "\"The best days are the ones you don't see coming.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 20,
+  "id": "20_storm",
+  "t": 42.83,
+  "dur": 2.73,
+  "line": "Then came the storm. Three days of rain.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 21,
+  "id": "21_flood",
+  "t": 45.57,
+  "dur": 2.07,
+  "line": "The street turned into one long puddle.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 20 %"
+ },
+ {
+  "n": 22,
+  "id": "22_lookin",
+  "t": 47.63,
+  "dur": 1.6,
+  "line": "And the whole town looked in.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 23,
+  "id": "23_under",
+  "t": 49.23,
+  "dur": 3.93,
+  "line": "They all saw the same thing. The town underwater, everyone gone.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 24,
+  "id": "24_run",
+  "t": 53.17,
+  "dur": 2,
+  "line": "So they packed their bags and ran.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 25,
+  "id": "25_jump",
+  "t": 55.17,
+  "dur": 1.4,
+  "line": "Bram tried to jump it.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 26,
+  "id": "26_boots2",
+  "t": 56.57,
+  "dur": 1.1,
+  "line": "The water grabbed his boots.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 27,
+  "id": "27_bail",
+  "t": 57.67,
+  "dur": 5.4,
+  "line": "The baker tried to bail it with his oven door, and the door floated away down the street like a boat.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 28,
+  "id": "28_cart",
+  "t": 63.07,
+  "dur": 3.27,
+  "line": "The tall kid tried to block the drain with a cart. The cart sank.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 29,
+  "id": "29_cant",
+  "t": 66.33,
+  "dur": 2.5,
+  "line": "And nobody could change what they saw.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 30,
+  "id": "30_looknada",
+  "t": 68.83,
+  "dur": 2.13,
+  "line": "I looked in the puddle and saw nothing.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 31,
+  "id": "31_nada2",
+  "t": 70.97,
+  "dur": 2.57,
+  "line": "No water, no town, nothing.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 32,
+  "id": "32_understood",
+  "t": 73.53,
+  "dur": 1.63,
+  "line": "That's when I understood.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 33,
+  "id": "33_notfate",
+  "t": 75.17,
+  "dur": 2.57,
+  "line": "The puddle wasn't showing me what would happen.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 34,
+  "id": "34_myplan",
+  "t": 77.73,
+  "dur": 1.8,
+  "line": "It was showing me what I would do.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 35,
+  "id": "35_decided",
+  "t": 79.53,
+  "dur": 3.97,
+  "line": "They had already decided to run. I hadn't decided anything.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 36,
+  "id": "36_waded",
+  "t": 83.5,
+  "dur": 1.27,
+  "line": "So I waded in.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 37,
+  "id": "37_knees",
+  "t": 84.77,
+  "dur": 3.03,
+  "line": "The water came up to my knees. Then my chest.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 38,
+  "id": "38_filled",
+  "t": 87.8,
+  "dur": 2.4,
+  "line": "My boots filled up. I didn't care.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 39,
+  "id": "39_under2",
+  "t": 90.2,
+  "dur": 2.37,
+  "line": "My stick slipped, and I went under.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_upup",
+  "t": 92.57,
+  "dur": 1.57,
+  "line": "Up, up, up.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 41,
+  "id": "41_grate",
+  "t": 94.13,
+  "dur": 1.2,
+  "line": "I found the grate.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 42,
+  "id": "42_heavy",
+  "t": 95.33,
+  "dur": 2.83,
+  "line": "I tried to lift it with my hands. Too heavy.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 43,
+  "id": "43_pull",
+  "t": 98.17,
+  "dur": 5.1,
+  "line": "I hooked my stick under the bar. I pulled, and nothing moved. I pulled again.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_glug",
+  "t": 103.27,
+  "dur": 0.9,
+  "line": "Glug.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 45,
+  "id": "45_drain",
+  "t": 104.17,
+  "dur": 2,
+  "line": "The water spun and went down.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 46,
+  "id": "46_watch",
+  "t": 106.17,
+  "dur": 3.27,
+  "line": "Everyone watched from the rain. Nobody said a word.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 47,
+  "id": "47_hand",
+  "t": 109.43,
+  "dur": 4.67,
+  "line": "Bram held out his hand. He didn't call me Dry Foot, or anything at all.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 48,
+  "id": "48_again",
+  "t": 114.1,
+  "dur": 4.97,
+  "line": "Everyone checks the puddles again. They see themselves sweeping, painting, planting.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 49,
+  "id": "49_now",
+  "t": 119.07,
+  "dur": 2.37,
+  "line": "Now I look in a puddle. Nothing.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 50,
+  "id": "50_coda",
+  "t": 121.43,
+  "dur": 4.2,
+  "line": "Dad was right. The best days are the ones you don't see coming.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ }
+]

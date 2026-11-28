@@ -1,0 +1,14 @@
+# Dependencies and local installs (re-created on GitHub automatically)
+node_modules/
+.venv/
+
+# Render output - finished videos come back as GitHub "Artifacts", not commits
+blocky-studio/out/
+check.png
+
+# Headless browser cache downloaded during setup
+chrome-headless-shell/
+
+# OS noise
+Thumbs.db
+.DS_Store

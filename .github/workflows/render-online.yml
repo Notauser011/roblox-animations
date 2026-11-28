@@ -1,0 +1,73 @@
+name: Render video online
+
+# Renders a video on GitHub's computer instead of yours.
+# Run it from github.com -> Actions -> "Render video online" -> Run workflow,
+# or with: gh workflow run render-online.yml -f project=<name>
+#
+# Requirements before running:
+# - the OpenCode pipeline has finished up to "render-ready"
+#   (blocky-studio/projects/<name>/final.json and the mixed audio must be committed)
+# - node_modules, .venv and out/ are NOT committed (see .gitignore)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project name inside blocky-studio/projects/ (e.g. lost-cat)"
+        required: true
+        type: string
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install npm dependencies
+        working-directory: blocky-studio
+        run: |
+          npm install --no-audit --no-fund
+          npm rebuild esbuild
+
+      - name: Download the headless browser (first run only)
+        working-directory: blocky-studio
+        run: npx remotion browser ensure
+
+      - name: Render the video (same command as local, always --gl=angle)
+        working-directory: blocky-studio
+        run: |
+          npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
+            --props=projects/${{ inputs.project }}/final.json \
+            --gl=angle --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Safety check - a frame from the second half must not be black
+        working-directory: blocky-studio
+        run: |
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          MID=$(python3 -c "print(float('${DUR}')/2)")
+          ffmpeg -v error -ss "$MID" -i out/${{ inputs.project }}.mp4 -frames:v 1 check.png
+          python3 - <<'EOF'
+          from PIL import Image
+          im = Image.open("check.png").convert("L")
+          px = list(im.getdata())
+          mean = sum(px) / len(px)
+          print("mid-video frame brightness:", round(mean, 1), "(0 = black, 255 = white)")
+          assert mean >= 5, "MID-VIDEO FRAME IS BLACK - the render failed, see the log"
+          EOF
+
+      - name: Upload the finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.project }}
+          path: blocky-studio/out/*.mp4
+          if-no-files-found: error
+          retention-days: 14
