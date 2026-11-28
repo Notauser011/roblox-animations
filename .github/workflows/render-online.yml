@@ -47,7 +47,7 @@ jobs:
         run: |
           npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
             --props=projects/${{ inputs.project }}/final.json \
-            --gl=angle --crf=16 --concurrency=2 --timeout=180000
+            --gl=swiftshader --crf=16 --concurrency=1 --timeout=180000
 
       - name: Safety check - a frame from the second half must not be black
         working-directory: blocky-studio
