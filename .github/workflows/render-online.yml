@@ -42,7 +42,7 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (GitHub runner has no GPU: swangle software renderer)
+      - name: Render the video (GPU-less runner, swangle software renderer)
         working-directory: blocky-studio
         run: |
           npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
