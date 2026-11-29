@@ -4,6 +4,10 @@ name: Render video online
 # Run it from github.com -> Actions -> "Render video online" -> Run workflow,
 # or with: gh workflow run render-online.yml -f project=<name>
 #
+# GitHub runners have NO GPU, so we render with --gl=swangle (software WebGL).
+# Software rendering is slow, so the video is split into 4 parallel segments,
+# each rendered on its own runner, then merged with ffmpeg.
+#
 # Requirements before running:
 # - the OpenCode pipeline has finished up to "render-ready"
 #   (blocky-studio/projects/<name>/final.json and the mixed audio must be committed)
@@ -18,13 +22,49 @@ on:
         type: string
 
 concurrency:
-  group: render
+  group: render-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.segments.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Split the timeline into 4 segments
+        id: segments
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python3 - <<'EOF'
+          import json, math, os
+          project = os.environ["PROJECT"]
+          d = json.load(open(f"blocky-studio/projects/{project}/final.json"))
+          total = sum(s["frames"] for s in d["shots"]["shots"])
+          n = 4
+          size = math.ceil(total / n)
+          segs = []
+          start = 0
+          i = 0
+          while start < total:
+              end = min(start + size - 1, total - 1)
+              segs.append({"index": i, "start": start, "end": end})
+              start = end + 1
+              i += 1
+          print(f"total frames: {total}, segments: {segs}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": segs}) + "\n")
+          EOF
+
   render:
+    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,19 +82,65 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (GPU-less runner, swangle software renderer)
+      - name: Render segment ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
         working-directory: blocky-studio
+        env:
+          PROJECT: ${{ inputs.project }}
         run: |
-          npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
-            --props=projects/${{ inputs.project }}/final.json \
-            --gl=swangle --crf=16 --concurrency=1 --timeout=180000
+          npx remotion render src/index.ts Final out/seg${{ matrix.index }}.mp4 \
+            --props=projects/${PROJECT}/final.json \
+            --frames=${{ matrix.start }}-${{ matrix.end }} \
+            --gl=swangle --crf=16 --concurrency=4 --muted --timeout=180000
+
+      - name: Upload segment ${{ matrix.index }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.index }}
+          path: blocky-studio/out/seg${{ matrix.index }}.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+  merge:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          merge-multiple: true
+          path: segs
+
+      - name: Merge segments and mux the mixed audio
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          set -e
+          mkdir -p blocky-studio/out
+          ls -l segs
+          rm -f segs/list.txt
+          for f in $(ls segs/seg*.mp4 | sort -V); do
+            echo "file '$PWD/$f'" >> segs/list.txt
+          done
+          cat segs/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i segs/list.txt -c copy blocky-studio/out/merged.mp4
+          ffmpeg -y -v error -i blocky-studio/out/merged.mp4 \
+            -i blocky-studio/public/audio/${PROJECT}.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+            blocky-studio/out/${PROJECT}.mp4
 
       - name: Safety check - a frame from the second half must not be black
-        working-directory: blocky-studio
+        env:
+          PROJECT: ${{ inputs.project }}
         run: |
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          set -e
+          OUT="blocky-studio/out/${PROJECT}.mp4"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
           MID=$(python3 -c "print(float('${DUR}')/2)")
-          ffmpeg -v error -ss "$MID" -i out/${{ inputs.project }}.mp4 -frames:v 1 check.png
+          ffmpeg -v error -ss "$MID" -i "$OUT" -frames:v 1 check.png
+          python3 -m pip install --quiet --break-system-packages pillow
           python3 - <<'EOF'
           from PIL import Image
           im = Image.open("check.png").convert("L")
@@ -68,6 +154,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ inputs.project }}
-          path: blocky-studio/out/*.mp4
+          path: blocky-studio/out/${{ inputs.project }}.mp4
           if-no-files-found: error
           retention-days: 14
