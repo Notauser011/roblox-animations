@@ -42,12 +42,12 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (same command as local, always --gl=angle)
+      - name: Render the video (GitHub runner has no GPU: swangle software renderer)
         working-directory: blocky-studio
         run: |
           npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
             --props=projects/${{ inputs.project }}/final.json \
-            --gl=swiftshader --crf=16 --concurrency=1 --timeout=180000
+            --gl=swangle --crf=16 --concurrency=1 --timeout=180000
 
       - name: Safety check - a frame from the second half must not be black
         working-directory: blocky-studio
