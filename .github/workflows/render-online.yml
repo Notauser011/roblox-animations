@@ -106,40 +106,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install npm dependencies (bundled ffmpeg/ffprobe)
+        working-directory: blocky-studio
+        run: npm install --no-audit --no-fund
+
       - name: Download all segments
         uses: actions/download-artifact@v4
         with:
           pattern: segment-*
           merge-multiple: true
-          path: segs
+          path: blocky-studio/segs
 
       - name: Merge segments and mux the mixed audio
+        working-directory: blocky-studio
         env:
           PROJECT: ${{ inputs.project }}
         run: |
           set -e
-          mkdir -p blocky-studio/out
+          mkdir -p out
           ls -l segs
           rm -f segs/list.txt
           for f in $(ls segs/seg*.mp4 | sort -V); do
             echo "file '$PWD/$f'" >> segs/list.txt
           done
           cat segs/list.txt
-          ffmpeg -y -v error -f concat -safe 0 -i segs/list.txt -c copy blocky-studio/out/merged.mp4
-          ffmpeg -y -v error -i blocky-studio/out/merged.mp4 \
-            -i blocky-studio/public/audio/${PROJECT}.wav \
+          npx remotion ffmpeg -y -v error -f concat -safe 0 -i segs/list.txt -c copy out/merged.mp4
+          npx remotion ffmpeg -y -v error -i out/merged.mp4 \
+            -i public/audio/${PROJECT}.wav \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
-            blocky-studio/out/${PROJECT}.mp4
+            out/${PROJECT}.mp4
 
       - name: Safety check - a frame from the second half must not be black
+        working-directory: blocky-studio
         env:
           PROJECT: ${{ inputs.project }}
         run: |
           set -e
-          OUT="blocky-studio/out/${PROJECT}.mp4"
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
+          OUT="out/${PROJECT}.mp4"
+          DUR=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")
           MID=$(python3 -c "print(float('${DUR}')/2)")
-          ffmpeg -v error -ss "$MID" -i "$OUT" -frames:v 1 check.png
+          npx remotion ffmpeg -v error -ss "$MID" -i "$OUT" -frames:v 1 check.png
           python3 -m pip install --quiet --break-system-packages pillow
           python3 - <<'EOF'
           from PIL import Image
