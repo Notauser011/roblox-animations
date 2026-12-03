@@ -46,19 +46,66 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (render.sh adds no --gl unless CI_GL is set; Remotion auto-selects the best backend)
+      # Segmented renders (frame-exact, NO visible cuts).
+      # Frames total 4142 (0-4141); 8 parts of ~520 frames each.
+      - name: Render part1 (frames 0-519)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part1.mp4 --frames=0-519 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part2 (frames 520-1039)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part2.mp4 --frames=520-1039 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part3 (frames 1040-1559)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part3.mp4 --frames=1040-1559 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part4 (frames 1560-2079)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part4.mp4 --frames=1560-2079 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part5 (frames 2080-2599)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part5.mp4 --frames=2080-2599 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part6 (frames 2600-3119)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part6.mp4 --frames=2600-3119 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part7 (frames 3120-3639)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part7.mp4 --frames=3120-3639 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Render part8 (frames 3640-4141)
+        working-directory: blocky-studio
+        run: npx remotion render src/index.ts Final out/part8.mp4 --frames=3640-4141 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Create concat list
         working-directory: blocky-studio
         run: |
-          bash scripts/render.sh Final out/${{ inputs.project }}.mp4 \
-            --props=projects/${{ inputs.project }}/final.json \
-            --crf=16 --concurrency=2 --timeout=180000
+          mkdir -p out
+          cat > out/concat-list.txt <<'EOF'
+file 'part1.mp4'
+file 'part2.mp4'
+file 'part3.mp4'
+file 'part4.mp4'
+file 'part5.mp4'
+file 'part6.mp4'
+file 'part7.mp4'
+file 'part8.mp4'
+EOF
+
+
+      - name: Concat the 8 parts into final video
+        working-directory: blocky-studio
+        run: npx remotion ffmpeg -f concat -safe 0 -i out/concat-list.txt -c copy out/name-door.mp4
 
       - name: Safety check - a frame from the second half must not be black
         working-directory: blocky-studio
         run: |
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/name-door.mp4)
           MID=$(python3 -c "print(float('${DUR}')/2)")
-          ffmpeg -v error -ss "$MID" -i out/${{ inputs.project }}.mp4 -frames:v 1 check.png
+          ffmpeg -v error -ss "$MID" -i out/name-door.mp4 -frames:v 1 check.png
           python3 - <<'EOF'
           from PIL import Image
           im = Image.open("check.png").convert("L")
@@ -71,7 +118,7 @@ jobs:
       - name: Upload the finished MP4
         uses: actions/upload-artifact@v4
         with:
-          name: video-${{ inputs.project }}
+          name: video-name-door
           path: blocky-studio/out/*.mp4
           if-no-files-found: error
           retention-days: 14
