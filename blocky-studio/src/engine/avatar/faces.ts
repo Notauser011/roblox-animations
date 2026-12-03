@@ -28,6 +28,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   grittedAngry: { eyes: "open", brows: "angry", mouth: "teethGrid" }, // E14
   happyArcs: { eyes: "arcs", mouth: "smileU" }, // E15
   dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
+  cheeseGrin: { eyes: "arcs", mouth: "bigD" }, // the studio hero's default: ^ ^ closed happy eyes + big open laugh
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", mouth: "o" },
 };

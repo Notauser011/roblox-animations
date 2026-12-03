@@ -7,7 +7,9 @@ import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { EXPRESSIONS } from "../avatar/faces";
-import { cameraSpeed, evalCamera } from "../camera/eval";
+import { cameraSpeed, evalCamera, type CameraSpec } from "../camera/eval";
+import { framingCamera } from "../camera/director";
+import { handProps, placeProps } from "../props";
 import { evalStep } from "../core/ease";
 import { programs, type Engine, type Stage } from "../Engine";
 import { applyLook, contactShadow, looks } from "../looks";
@@ -23,15 +25,21 @@ const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mout
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
-type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
+type Built = { stage: Stage; spec: ShotSpec; cam: CameraSpec; start: number; update: (local: number) => void; seed: number };
 
 const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
   const scene = new THREE.Scene();
-  const camera = e.makeCamera(spec.camera.fov ?? 47);
+  const camera = e.makeCamera(spec.camera?.fov ?? 47);
+  // camera spec: hand-placed keys, or computed from the shot's "framing" (the default authoring path)
+  const camSpec: CameraSpec = spec.camera ?? (() => {
+    if (!spec.framing) throw new Error(`shot ${spec.id}: give it "framing" (recommended) or explicit "camera" keys`);
+    return framingCamera(spec.framing, spec);
+  })();
   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  placeProps(scene, spec.props);
   const actors = spec.actors.map((a) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
@@ -41,20 +49,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
-    if (a.prop === "spear") {
-      // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
-      const hand = av.handAnchor("R"), g = new THREE.Group();
-      const wood = new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.8 });
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 9, 8), wood);
-      pole.position.y = 2.5;
-      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.9, 6), new THREE.MeshStandardMaterial({ color: "#2a2422", roughness: 0.5 }));
-      tip.position.y = 7.45;
-      const flag = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.2, 0.05), new THREE.MeshStandardMaterial({ color: a.propColor ?? "#c8201c", roughness: 0.8 }));
-      flag.position.set(-0.38, 5.4, 0); // small narrow flag below the tip, as on f01779
-      g.add(pole, tip, flag);
-      g.position.set(-0.05, 0, 0.66); // measured on f01779: the pole stands 1.55 studs from the body centre, in front of the arm
+    if (a.prop) {
+      // any held prop from the library, anchored in the right hand (the arm hangs; the prop carries the pose)
+      const g = handProps.get(a.prop)(a.propColor);
       g.traverse((o) => { o.castShadow = true; });
-      hand.add(g);
+      av.handAnchor("R").add(g);
     }
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
@@ -106,7 +105,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       av.setPose(pose);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
-    evalCamera(camera, spec.camera, local, seed);
+    evalCamera(camera, camSpec, local, seed);
     for (const c of crowds) c.update(local);
     for (const v of fx) {
       if (v.follow >= 0 && actors[v.follow]) {
@@ -117,7 +116,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     }
     for (const v of setFx) v.update(local, camera);
   };
-  return { stage: { scene, camera, post: look.post }, spec, start, update, seed };
+  return { stage: { scene, camera, post: look.post }, spec, cam: camSpec, start, update, seed };
 };
 
 programs.add("reel", (e, props) => {
@@ -150,7 +149,7 @@ programs.add("reel", (e, props) => {
       const b = at(frame), mb = b.spec.motionBlur ?? "auto", local = frame - b.start + (b.spec.startAt ?? 0);
       if (mb === "off") return 1;
       if (Array.isArray(mb)) return mb.some(([a, z]) => local >= a && local <= z) ? SAMPLES : 1;
-      const sp = cameraSpeed(b.stage.camera, b.spec.camera, local, b.seed);
+      const sp = cameraSpeed(b.stage.camera, b.cam, local, b.seed);
       return sp.deg > BLUR_DEG || sp.move > BLUR_MOVE ? SAMPLES : 1;
     },
   };

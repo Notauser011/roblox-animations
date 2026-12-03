@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { shotsFile } from "../src/schema/shots";
+import { framingCamera } from "../src/engine/camera/director";
 
 const dir = process.argv[2];
 if (!dir) { console.error("usage: npx tsx scripts/build-video.ts projects/<name>"); process.exit(1); }
@@ -81,7 +82,7 @@ const shots = story.shots.map((s: any, i: number) => {
     sounds.push({ t: Math.max(0, (start + f0) / FPS - (x.lead ?? 0)), type: x.type, ...(dur ? { dur } : {}), ...(x.gain ? { gain: x.gain } : {}) });
   }
   delete rest.sfx;
-  return {
+  const built: any = {
     ...rest, frames,
     actors: (s.actors ?? []).map((a0: any) => {
       const { to, talk, path, ...a } = a0;
@@ -103,12 +104,16 @@ const shots = story.shots.map((s: any, i: number) => {
       clips: a.clips?.map((c: any) => ({ clip: c.clip, at: c.word !== undefined ? local(c.word) : c.at })),
       faces: a.faces?.map((f: any) => ({ v: f.v, f: f.word !== undefined ? local(f.word) : f.f })),
     }; }),
-    camera: { ...s.camera, keys: s.camera.keys.map((k: any) => { const { u, ...r } = k; return u !== undefined ? { ...r, f: Math.round(u * (frames - 1)) } : k; }) },
+    camera: s.camera ? { ...s.camera, keys: s.camera.keys.map((k: any) => { const { u, ...r } = k; return u !== undefined ? { ...r, f: Math.round(u * (frames - 1)) } : k; }) } : undefined,
   };
+  // authoring path: a shot may give "framing" instead of hand-placed camera keys
+  if (!built.camera && built.framing) built.camera = framingCamera(built.framing, built);
+  if (!built.camera) throw new Error(`shot ${s.id}: needs "camera" or "framing"`);
+  return built;
 });
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
-const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
+const file = shotsFile.parse({ fps: FPS, width: story.width ?? 1080, height: story.height ?? 1920, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
 sounds.sort((a, b) => a.t - b.t);

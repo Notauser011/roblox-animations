@@ -7,12 +7,13 @@ export type TorsoPrint =
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
   | { kind: "plaid"; color: string; color2: string }
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "hoodie"; color: string; dots?: string; motif?: "cheese" | "none"; strings?: boolean }; // pullover hoodie: dots = polka-dot colour, motif printed on the chest
 
 export type Outfit = {
   torso: TorsoPrint;
-  sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
-  legs: { color: string; length?: number; shoes?: string }; // length < 1 = shorts (rest is skin)
+  sleeves?: { color: string; length?: number; cuff?: string; dots?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
+  legs: { color: string; length?: number; shoes?: string; accent?: string; print?: "cheese" | "none" }; // length < 1 = shorts (rest is skin); accent = waistband stripe; print = small side motif
 };
 
 const cache = new Map<string, THREE.Texture>();
@@ -36,8 +37,38 @@ const hem = (g: CanvasRenderingContext2D, S: number, trim: string, u0 = 0, u1 = 
   g.fillRect(u0 * S, 0.968 * S, (u1 - u0) * S, 0.012 * S);
 };
 
+const dots = (g: CanvasRenderingContext2D, S: number, color: string, cells = 5, r = 0.055) => {
+  g.fillStyle = color;
+  for (let row = 0; row < cells; row++)
+    for (let col = 0; col < cells; col++) {
+      const jx = ((row * 7 + col * 13) % 5) / 5 - 0.2; // deterministic jitter so the dots look printed, not tiled
+      g.beginPath();
+      g.arc(((col + 0.5 + (row % 2) * 0.5) / cells + jx * 0.4) * S, ((row + 0.5) / cells) * S, r * S, 0, Math.PI * 2);
+      g.fill();
+    }
+};
+
+/** the cheese wedge motif of the studio's main character, drawn centred at u = 0.5 */
+const cheeseWedge = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, line: string, holes: string, glow?: string) => {
+  const s = w;
+  if (glow) { g.strokeStyle = glow; g.lineWidth = s * 0.09; g.beginPath(); g.moveTo(cx - s * 0.5, cy + s * 0.30); g.lineTo(cx + s * 0.5, cy + s * 0.30); g.stroke(); }
+  g.fillStyle = glow ?? line;
+  g.beginPath(); // triangle: tall side on the left, point to the right
+  g.moveTo(cx - s * 0.52, cy + s * 0.30);
+  g.lineTo(cx - s * 0.52, cy - s * 0.34);
+  g.lineTo(cx + s * 0.52, cy + s * 0.30);
+  g.closePath();
+  g.fill();
+  if (glow) { g.fillStyle = "#e8b21c"; g.beginPath(); g.moveTo(cx - s * 0.44, cy + s * 0.23); g.lineTo(cx - s * 0.44, cy - s * 0.26); g.lineTo(cx + s * 0.44, cy + s * 0.23); g.closePath(); g.fill(); }
+  g.fillStyle = holes;
+  for (const [hx, hy, hr] of [[-0.30, 0.10, 0.07], [-0.12, -0.08, 0.09], [0.06, 0.12, 0.06], [0.22, -0.02, 0.075], [0.32, 0.16, 0.05]] as const) {
+    g.beginPath(); g.arc(cx + hx * s, cy + hy * s, hr * s, 0, Math.PI * 2); g.fill();
+  }
+};
+
 const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
   g.fillStyle = p.color; g.fillRect(0, 0, S, S);
+  if (p.kind === "hoodie" && p.dots) dots(g, S, p.dots);
   if (p.kind === "stripes") {
     const n = p.bands ?? 7; g.fillStyle = p.color2;
     for (let i = 0; i < n; i++) g.fillRect(0, ((i * 2 + 1) / (n * 2)) * S, S, S / (n * 2));
@@ -54,6 +85,17 @@ export const torsoFront = (p: TorsoPrint) =>
   tex("tf" + JSON.stringify(p), 512, 512, (g) => {
     const S = 512;
     body(g, S, p);
+    if (p.kind === "hoodie") {
+      // chest motif with an outline plate, plus two drawstrings hanging from the collar
+      if (p.motif !== "none") cheeseWedge(g, 0.5 * S, 0.42 * S, 0.52 * S, "#8a5a10", "#e8a80e", "#8a5a10");
+      if (p.strings !== false) {
+        g.strokeStyle = "#f2ede4"; g.lineWidth = 0.018 * S;
+        for (const u of [0.40, 0.60]) {
+          g.beginPath(); g.moveTo(u * S, 0.02 * S); g.lineTo(u * S, 0.16 * S); g.stroke();
+          g.fillStyle = "#f2ede4"; g.beginPath(); g.arc(u * S, 0.175 * S, 0.012 * S, 0, Math.PI * 2); g.fill();
+        }
+      }
+    }
     if (p.kind === "varsity") {
       const trim = p.trim ?? "#f2efec";
       g.fillStyle = p.strip; g.fillRect(0.38 * S, 0, 0.205 * S, S);
@@ -92,6 +134,7 @@ export const armSide = (o: Outfit, skin: string) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
+    if ("dots" in s && s.dots) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); dots(g, 256, s.dots, 3, 0.08); g.restore(); }
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
@@ -105,7 +148,10 @@ export const legSide = (o: Outfit, skin: string) =>
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
-    g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
+    const L = o.legs;
+    if (L.accent) { g.fillStyle = L.accent; g.fillRect(0, 256 * 0.06 * len, 128, 256 * 0.035); } // waistband stripe
+    if (L.print === "cheese") cheeseWedge(g, 64, 256 * 0.62 * len, 54, L.accent ?? "#e8a80e", "#171310", L.accent);
+    g.fillStyle = L.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
   });
 
 /**
