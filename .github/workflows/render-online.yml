@@ -38,7 +38,7 @@ jobs:
           npm install --no-audit --no-fund
           npm rebuild esbuild
 
-      - name: Pre-flight: check render input schema
+      - name: Pre-flight - check render input schema
         working-directory: blocky-studio
         run: npx tsx scripts/check_render_input.ts projects/${{ inputs.project }}
 
