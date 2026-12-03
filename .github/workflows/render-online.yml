@@ -46,12 +46,14 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (same command as local, always --gl=angle)
+      - name: Render the video (--gl=angle added by script; CI runners have no GPU, so CI_GL=swiftshader)
         working-directory: blocky-studio
+        env:
+          CI_GL: swiftshader
         run: |
-          npx remotion render src/index.ts Final out/${{ inputs.project }}.mp4 \
+          bash scripts/render.sh Final out/${{ inputs.project }}.mp4 \
             --props=projects/${{ inputs.project }}/final.json \
-            --gl=angle --crf=16 --concurrency=2 --timeout=180000
+            --crf=16 --concurrency=2 --timeout=180000
 
       - name: Safety check - a frame from the second half must not be black
         working-directory: blocky-studio
