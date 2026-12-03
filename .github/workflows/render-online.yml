@@ -84,16 +84,7 @@ jobs:
         working-directory: blocky-studio
         run: |
           mkdir -p out
-          cat > out/concat-list.txt << 'EOF'
-file 'part1.mp4'
-file 'part2.mp4'
-file 'part3.mp4'
-file 'part4.mp4'
-file 'part5.mp4'
-file 'part6.mp4'
-file 'part7.mp4'
-file 'part8.mp4'
-EOF
+          for f in part1.mp4 part2.mp4 part3.mp4 part4.mp4 part5.mp4 part6.mp4 part7.mp4 part8.mp4; do echo "file '${f}'" >> out/concat-list.txt; done
 
       - name: Concat the 8 parts into final video
         working-directory: blocky-studio
