@@ -29,8 +29,8 @@ export const actorSpec = z.object({
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
-  /** item carried in the right hand */
-  prop: z.enum(["spear"]).optional(),
+  /** item carried in the right hand: an id from engine/props/index.ts handProps (spear, crowbar, broom, bucket, tray, spatula, torch, bread) */
+  prop: z.string().optional(),
   propColor: z.string().optional(),
 }).strict();
 
@@ -38,10 +38,21 @@ export const shotSpec = z.object({
   id: z.string(),
   frames: z.number().int().positive(),
   set: z.string(),
-  setParams: z.record(z.unknown()).optional(),
+  setParams: z.record(z.string(), z.unknown()).optional(),
+  /** scenery props placed on top of the set: id from engine/props/index.ts; per-prop params (e.g. open) ride through */
+  props: z.array(z.object({ prop: z.string(), at: z.tuple([z.number(), z.number()]), y: z.number().optional(), yaw: z.number().optional(), scale: z.number().optional() }).passthrough()).optional(),
   look: z.string(),
   actors: z.array(actorSpec),
-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
+  /** explicit camera keys. Either this or "framing" (below) must be present; framing is the default authoring path */
+  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict().optional(),
+  /** camera director: computed framing from a shot type. Use this instead of hand-placing camera keys */
+  framing: z.object({
+    shot: z.enum(["wide", "medium", "close", "insert", "overShoulder"]),
+    focal: z.union([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number()])]).optional(),
+    yaw: z.number().optional(),
+    dolly: z.enum(["in", "out", "still"]).optional(),
+    dist: z.number().positive().optional(),
+  }).strict().optional(),
   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
@@ -52,7 +63,7 @@ export const shotSpec = z.object({
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
-  lookOverrides: z.record(z.unknown()).optional(),
+  lookOverrides: z.record(z.string(), z.unknown()).optional(),
   /** "auto" (default) blurs frames where the camera turns or travels fast; "off"; or explicit local frame ranges */
   motionBlur: z.union([z.literal("auto"), z.literal("off"), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** local frame shown on the shot's first frame (default 0). Storyboards use it to show one chosen frame per shot */

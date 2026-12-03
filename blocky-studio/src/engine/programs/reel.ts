@@ -120,11 +120,20 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
 };
 
 programs.add("reel", (e, props) => {
-  const file = shotsFile.parse(props);
-  const CAST = castFile.parse(file.cast ?? cast); // a video brings its own characters; data/cast.json is only the fallback
+  const file = shotsFile.safeParse(props);
+  if (!file.success) {   // say exactly what to do, or a CI log shows only "ZodError" after an hour of rendering
+    console.error("The render input does not match the current schema. Details:");
+    for (const i of file.error.issues.slice(0, 12)) console.error(`  - [${i.path.join(".")}] ${i.message}`);
+    console.error("Fix: rebuild the render input with  npx tsx scripts/build-video.ts projects/<name>");
+    console.error("Then re-check it with  npx tsx scripts/check_render_input.ts projects/<name>  before rendering.");
+    if ((props as Record<string, unknown>).captions !== undefined)
+      console.error("Note: the props arrived with a top-level \"captions\" key - the Final composition must pass only props.shots to CanvasHost, not the whole final.json.");
+    throw new Error("final.json failed schema validation at reel.ts (see the printed issues above)");
+  }
+  const CAST = castFile.parse(file.data.cast ?? cast); // a video brings its own characters; data/cast.json is only the fallback
   const starts: number[] = [];
   let total = 0;
-  for (const s of file.shots) { starts.push(total); total += s.frames; }
+  for (const s of file.data.shots) { starts.push(total); total += s.frames; }
   const built = new Map<number, Built>();
   // a time t in (n-1, n] belongs to whole frame n, so sub-frame samples never cross a cut
   const at = (t: number) => {
@@ -135,7 +144,7 @@ programs.add("reel", (e, props) => {
     if (!b) {
       // keep at most two shots alive (the one being drawn and its neighbour); a 100-shot video would otherwise exhaust the GPU
       for (const [k, old] of built) if (built.size >= 2 && k !== i) { e.release(old.stage); built.delete(k); }
-      built.set(i, (b = buildShot(e, file.shots[i], starts[i], i, CAST)));
+      built.set(i, (b = buildShot(e, file.data.shots[i], starts[i], i, CAST)));
     }
     return b;
   };
