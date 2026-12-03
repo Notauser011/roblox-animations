@@ -32,6 +32,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install system GL/EGL libraries for headless WebGL (CI runners lack them)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1-mesa-glx libgl1-mesa-dri libegl1-mesa libglx0
+
       - name: Install npm dependencies
         working-directory: blocky-studio
         run: |
@@ -46,10 +51,8 @@ jobs:
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      - name: Render the video (--gl=angle added by script; CI runners have no GPU, so CI_GL=swiftshader)
+      - name: Render the video (render.sh adds no --gl unless CI_GL is set; Remotion auto-selects the best backend)
         working-directory: blocky-studio
-        env:
-          CI_GL: swiftshader
         run: |
           bash scripts/render.sh Final out/${{ inputs.project }}.mp4 \
             --props=projects/${{ inputs.project }}/final.json \

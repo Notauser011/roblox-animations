@@ -17,5 +17,10 @@ for a in "$@"; do
     --gl*) echo "render.sh adds --gl=angle itself - do not pass --gl manually (another value breaks the CI render)" >&2; exit 1 ;;
   esac
 done
-GL="${CI_GL:-angle}"
-exec npx remotion render src/index.ts "$COMP" "$OUT" --gl="$GL" "$@"
+# When CI_GL is empty we omit --gl entirely and let Remotion pick the backend;
+# that's the documented behavior for headless CI with bundled Chromium.
+if [ -n "${CI_GL:-}" ]; then
+  exec npx remotion render src/index.ts "$COMP" "$OUT" --gl="$CI_GL" "$@"
+else
+  exec npx remotion render src/index.ts "$COMP" "$OUT" "$@"
+fi
