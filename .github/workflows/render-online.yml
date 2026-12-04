@@ -126,6 +126,9 @@ jobs:
           for f in $(ls out/seg-*.mp4 | sort -V); do echo "file '$f'"; done > out/concat-list.txt
           npx remotion ffmpeg -y -f concat -safe 0 -i out/concat-list.txt -c copy out/${{ inputs.project }}.mp4
 
+      - name: Install ffmpeg for ffprobe (concat validation)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Duration check - the video must cover all frames
         working-directory: blocky-studio
         run: |
