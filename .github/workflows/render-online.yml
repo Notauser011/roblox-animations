@@ -35,7 +35,7 @@ jobs:
           import json, os, math
           proj = os.environ["PROJECT"]
           f = json.load(open(f"blocky-studio/projects/{proj}/final.json"))
-          total = sum(s["frames"] for s in f["shots"])
+          total = sum(s["frames"] for s in f["shots"]["shots"])
           size = math.ceil(total / 8)   # aim for 8 parts; short videos naturally get fewer
           segs, start, i = [], 0, 0
           while start < total:
@@ -130,8 +130,8 @@ jobs:
         working-directory: blocky-studio
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
-          FPS=$(python3 -c "import json; print(json.load(open('projects/${{ inputs.project }}/final.json'))['fps'])")
-          TOTAL=$(python3 -c "import json; print(sum(s['frames'] for s in json.load(open('projects/${{ inputs.project }}/final.json'))['shots']))")
+          FPS=$(python3 -c "import json; print(json.load(open('projects/${{ inputs.project }}/final.json'))['shots']['fps'])")
+          TOTAL=$(python3 -c "import json; print(sum(s['frames'] for s in json.load(open('projects/${{ inputs.project }}/final.json'))['shots']['shots']))")
           EXP=$(python3 -c "print($TOTAL / $FPS)")
           echo "duration $DUR s, expected $EXP s ($TOTAL frames at $FPS fps)"
           python3 -c "assert $DUR >= 0.95 * $EXP, 'VIDEO TOO SHORT - parts missing from the concat'"
