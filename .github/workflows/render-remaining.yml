@@ -1,0 +1,150 @@
+name: Render remaining segments (split repair)
+
+# One-off repair workflow: re-renders ONLY the frame range that timed out in the main run,
+# split into 6 shorter chunks so each fits comfortably inside the job timeout, then
+# concatenates them with the already-rendered segment artifacts from the source run.
+# Run: gh workflow run render-remaining.yml -f project=name-door -f source_run=<run-id>
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project name inside blocky-studio/projects/"
+        required: true
+        type: string
+      source_run:
+        description: "Run ID that holds the finished seg-* artifacts"
+        required: true
+        type: string
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        include:
+          - { index: 0, start: 2590, end: 2762 }
+          - { index: 1, start: 2763, end: 2935 }
+          - { index: 2, start: 2936, end: 3108 }
+          - { index: 3, start: 3109, end: 3281 }
+          - { index: 4, start: 3282, end: 3454 }
+          - { index: 5, start: 3455, end: 3625 }
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install npm dependencies
+        working-directory: blocky-studio
+        run: |
+          npm install --no-audit --no-fund
+          npm rebuild esbuild
+
+      - name: Download the headless browser (first run only)
+        working-directory: blocky-studio
+        run: npx remotion browser ensure
+
+      - name: Pre-flight - check render input schema (fails fast with the exact issues)
+        working-directory: blocky-studio
+        run: npx tsx scripts/check_render_input.ts projects/${{ inputs.project }}
+
+      - name: Render chunk ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        working-directory: blocky-studio
+        run: |
+          bash scripts/render.sh Final out/rem-${{ matrix.index }}.mp4 \
+            --props=projects/${{ inputs.project }}/final.json \
+            --frames=${{ matrix.start }}-${{ matrix.end }} \
+            --crf=16 --concurrency=2 --timeout=180000
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: rem-${{ matrix.index }}
+          path: blocky-studio/out/rem-${{ matrix.index }}.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  concat:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install npm dependencies
+        working-directory: blocky-studio
+        run: |
+          npm install --no-audit --no-fund
+          npm rebuild esbuild
+
+      - name: Download the 6 new chunks from this run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rem-*
+          path: blocky-studio/out
+          merge-multiple: true
+
+      - name: Download the 6 earlier segments from the source run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: blocky-studio/out
+          merge-multiple: true
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+
+      - name: Verify every piece exists, then concatenate in frame order
+        working-directory: blocky-studio
+        run: |
+          for f in seg-0 seg-1 seg-2 seg-3 seg-4 rem-0 rem-1 rem-2 rem-3 rem-4 rem-5 seg-7; do
+            test -s "out/$f.mp4" || { echo "MISSING PIECE: $f.mp4"; exit 1; }
+            echo "file '$f.mp4'"
+          done > out/concat-remaining.txt
+          echo "--- concat list ---"
+          cat out/concat-remaining.txt
+          npx remotion ffmpeg -y -f concat -safe 0 -i out/concat-remaining.txt -c copy out/${{ inputs.project }}.mp4
+
+      - name: Duration check - the video must cover all frames
+        working-directory: blocky-studio
+        run: |
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          FPS=$(python3 -c "import json; print(json.load(open('projects/${{ inputs.project }}/final.json'))['shots']['fps'])")
+          TOTAL=$(python3 -c "import json; print(sum(s['frames'] for s in json.load(open('projects/${{ inputs.project }}/final.json'))['shots']['shots']))")
+          EXP=$(python3 -c "print($TOTAL / $FPS)")
+          echo "duration $DUR s, expected $EXP s ($TOTAL frames at $FPS fps)"
+          python3 -c "assert $DUR >= 0.95 * $EXP, 'VIDEO TOO SHORT - parts missing from the concat'"
+
+      - name: Safety check - a frame from the second half must not be black
+        working-directory: blocky-studio
+        run: |
+          pip install pillow -q
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          MID=$(python3 -c "print(float('${DUR}')/2)")
+          npx remotion ffmpeg -y -v error -ss "$MID" -i out/${{ inputs.project }}.mp4 -frames:v 1 check.png
+          python3 - <<'EOF'
+          from PIL import Image
+          im = Image.open("check.png").convert("L")
+          mean = sum(im.getdata()) / (im.width * im.height)
+          print("mid-video frame brightness:", round(mean, 1), "(0 = black, 255 = white)")
+          assert mean >= 5, "MID-VIDEO FRAME IS BLACK - the render failed, see the logs"
+          EOF
+
+      - name: Upload the finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.project }}
+          path: blocky-studio/out/${{ inputs.project }}.mp4
+          if-no-files-found: error
+          retention-days: 14
