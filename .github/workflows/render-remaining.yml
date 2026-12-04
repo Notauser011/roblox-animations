@@ -30,10 +30,11 @@ jobs:
         include:
           - { index: 0, start: 2590, end: 2762 }
           - { index: 1, start: 2763, end: 2935 }
-          - { index: 2, start: 2936, end: 3108 }
-          - { index: 3, start: 3109, end: 3281 }
-          - { index: 4, start: 3282, end: 3454 }
-          - { index: 5, start: 3455, end: 3625 }
+          - { index: 2, start: 2936, end: 3020 }
+          - { index: 3, start: 3021, end: 3108 }
+          - { index: 4, start: 3109, end: 3281 }
+          - { index: 5, start: 3282, end: 3454 }
+          - { index: 6, start: 3455, end: 3625 }
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
@@ -105,10 +106,13 @@ jobs:
           run-id: ${{ inputs.source_run }}
           github-token: ${{ github.token }}
 
+      - name: Install ffmpeg for ffprobe (concat validation)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Verify every piece exists, then concatenate in frame order
         working-directory: blocky-studio
         run: |
-          for f in seg-0 seg-1 seg-2 seg-3 seg-4 rem-0 rem-1 rem-2 rem-3 rem-4 rem-5 seg-7; do
+          for f in seg-0 seg-1 seg-2 seg-3 seg-4 rem-0 rem-1 rem-2 rem-3 rem-4 rem-5 rem-6 seg-7; do
             test -s "out/$f.mp4" || { echo "MISSING PIECE: $f.mp4"; exit 1; }
             echo "file '$f.mp4'"
           done > out/concat-remaining.txt
