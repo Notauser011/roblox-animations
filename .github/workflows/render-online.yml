@@ -1,19 +1,14 @@
 name: Render video online
 
-# Renders a video on GitHub's computer instead of yours.
-# Run it from github.com -> Actions -> "Render video online" -> Run workflow,
-# or with: gh workflow run render-online.yml -f project=<name>
-#
-# Requirements before running:
-# - the OpenCode pipeline has finished up to "render-ready"
-#   (blocky-studio/projects/<name>/final.json and the mixed audio must be committed)
-# - node_modules, .venv and out/ are NOT committed (see .gitignore)
+# Renders a video in PARALLEL PARTS, then concatenates them frame-exact.
+# One full render on the GPU-less CI runner takes ~10 h; 8 parallel parts take ~1-1.5 h.
+# Run: gh workflow run render-online.yml -f project=<name>
 
 on:
   workflow_dispatch:
     inputs:
       project:
-        description: "Project name inside blocky-studio/projects/ (e.g. lost-cat)"
+        description: "Project name inside blocky-studio/projects/ (e.g. name-door)"
         required: true
         type: string
 
@@ -22,9 +17,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.segments.outputs.matrix }}
+      parts: ${{ steps.segments.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute the frame segments (8 parallel parts)
+        id: segments
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, math
+          proj = os.environ["PROJECT"]
+          f = json.load(open(f"blocky-studio/projects/{proj}/final.json"))
+          total = sum(s["frames"] for s in f["shots"])
+          size = math.ceil(total / 8)   # aim for 8 parts; short videos naturally get fewer
+          segs, start, i = [], 0, 0
+          while start < total:
+              end = min(total - 1, start + size - 1)
+              segs.append({"index": i, "start": start, "end": end})
+              start = end + 1
+              i += 1
+          print(f"total frames: {total}, parts: {len(segs)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("parts=" + str(len(segs)) + "\n")
+              fh.write("matrix=" + json.dumps({"include": segs}) + "\n")
+          EOF
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+      fail-fast: false
     steps:
       - uses: actions/checkout@v4
 
@@ -38,77 +69,92 @@ jobs:
           npm install --no-audit --no-fund
           npm rebuild esbuild
 
-      - name: Pre-flight - check render input schema
-        working-directory: blocky-studio
-        run: npx tsx scripts/check_render_input.ts projects/${{ inputs.project }}
-
       - name: Download the headless browser (first run only)
         working-directory: blocky-studio
         run: npx remotion browser ensure
 
-      # Segmented renders (frame-exact, NO visible cuts).
-      # Frames total 4142 (0-4141); 8 parts of ~520 frames each.
-      - name: Render part1 (frames 0-519)
+      - name: Pre-flight - check render input schema (fails fast with the exact issues)
         working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part1.mp4 --frames=0-519 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
+        run: npx tsx scripts/check_render_input.ts projects/${{ inputs.project }}
 
-      - name: Render part2 (frames 520-1039)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part2.mp4 --frames=520-1039 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part3 (frames 1040-1559)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part3.mp4 --frames=1040-1559 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part4 (frames 1560-2079)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part4.mp4 --frames=1560-2079 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part5 (frames 2080-2599)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part5.mp4 --frames=2080-2599 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part6 (frames 2600-3119)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part6.mp4 --frames=2600-3119 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part7 (frames 3120-3639)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part7.mp4 --frames=3120-3639 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Render part8 (frames 3640-4141)
-        working-directory: blocky-studio
-        run: npx remotion render src/index.ts Final out/part8.mp4 --frames=3640-4141 --props=projects/${{ inputs.project }}/final.json --crf=16 --concurrency=2 --timeout=180000 --gl=angle
-
-      - name: Create concat list
+      - name: Render part ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
         working-directory: blocky-studio
         run: |
-          mkdir -p out
-          for f in part1.mp4 part2.mp4 part3.mp4 part4.mp4 part5.mp4 part6.mp4 part7.mp4 part8.mp4; do echo "file '${f}'" >> out/concat-list.txt; done
+          bash scripts/render.sh Final out/seg-${{ matrix.index }}.mp4 \
+            --props=projects/${{ inputs.project }}/final.json \
+            --frames=${{ matrix.start }}-${{ matrix.end }} \
+            --crf=16 --concurrency=2 --timeout=180000
 
-      - name: Concat the 8 parts into final video
+      - name: Upload part
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.index }}
+          path: blocky-studio/out/seg-${{ matrix.index }}.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  concat:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install npm dependencies
         working-directory: blocky-studio
-        run: npx remotion ffmpeg -f concat -safe 0 -i out/concat-list.txt -c copy out/name-door.mp4
+        run: |
+          npm install --no-audit --no-fund
+          npm rebuild esbuild
+
+      - name: Download all rendered parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: blocky-studio/out
+          merge-multiple: true
+
+      - name: Check every part arrived, then concatenate (frame-exact, -c copy)
+        working-directory: blocky-studio
+        run: |
+          N=$(ls out/seg-*.mp4 | wc -l)
+          echo "parts downloaded: $N / expected ${{ needs.prepare.outputs.parts }}"
+          [ "$N" -eq "${{ needs.prepare.outputs.parts }}" ] || { echo "MISSING PARTS - a render job failed"; exit 1; }
+          for f in $(ls out/seg-*.mp4 | sort -V); do echo "file '$f'"; done > out/concat-list.txt
+          npx remotion ffmpeg -y -f concat -safe 0 -i out/concat-list.txt -c copy out/${{ inputs.project }}.mp4
+
+      - name: Duration check - the video must cover all frames
+        working-directory: blocky-studio
+        run: |
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
+          FPS=$(python3 -c "import json; print(json.load(open('projects/${{ inputs.project }}/final.json'))['fps'])")
+          TOTAL=$(python3 -c "import json; print(sum(s['frames'] for s in json.load(open('projects/${{ inputs.project }}/final.json'))['shots']))")
+          EXP=$(python3 -c "print($TOTAL / $FPS)")
+          echo "duration $DUR s, expected $EXP s ($TOTAL frames at $FPS fps)"
+          python3 -c "assert $DUR >= 0.95 * $EXP, 'VIDEO TOO SHORT - parts missing from the concat'"
 
       - name: Safety check - a frame from the second half must not be black
         working-directory: blocky-studio
         run: |
-          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/name-door.mp4)
+          pip install pillow -q
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ inputs.project }}.mp4)
           MID=$(python3 -c "print(float('${DUR}')/2)")
-          ffmpeg -v error -ss "$MID" -i out/name-door.mp4 -frames:v 1 check.png
+          npx remotion ffmpeg -y -v error -ss "$MID" -i out/${{ inputs.project }}.mp4 -frames:v 1 check.png
           python3 - <<'EOF'
           from PIL import Image
           im = Image.open("check.png").convert("L")
-          px = list(im.getdata())
-          mean = sum(px) / len(px)
+          mean = sum(im.getdata()) / (im.width * im.height)
           print("mid-video frame brightness:", round(mean, 1), "(0 = black, 255 = white)")
-          assert mean >= 5, "MID-VIDEO FRAME IS BLACK - the render failed, see the log"
+          assert mean >= 5, "MID-VIDEO FRAME IS BLACK - the render failed, see the logs"
           EOF
 
       - name: Upload the finished MP4
         uses: actions/upload-artifact@v4
         with:
-          name: video-name-door
-          path: blocky-studio/out/*.mp4
+          name: video-${{ inputs.project }}
+          path: blocky-studio/out/${{ inputs.project }}.mp4
           if-no-files-found: error
           retention-days: 14
