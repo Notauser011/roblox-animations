@@ -57,6 +57,18 @@ jobs:
         working-directory: blocky-studio
         run: npx tsx scripts/check_render_input.ts projects/${{ inputs.project }}
 
+      - name: Pre-flight - validate cast (cheese character lock)
+        working-directory: blocky-studio
+        run: python3 scripts/validate_cast.py ${{ inputs.project }}
+
+      - name: Pre-flight - validate scene sketch (noun sweep)
+        working-directory: blocky-studio
+        run: python3 scripts/validate_scene_sketch.py ${{ inputs.project }}
+
+      - name: Pre-flight - run scene check
+        working-directory: blocky-studio
+        run: python3 scripts/scene_check.py projects/${{ inputs.project }}/final.json
+
       - name: Render chunk ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
         working-directory: blocky-studio
         run: |
