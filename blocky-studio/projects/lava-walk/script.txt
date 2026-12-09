@@ -1,0 +1,15 @@
+SCENE 1
+Narration: Cheese dashes forward, ground licks flames behind him. He skids to a halt, choosing walk over run.
+Visual: Cheese sprints, blocks turn to lava; he stops, breathes, steps forward with flat feet.
+SCENE 2
+Narration: Cheese creeps through the town, each step a calculated hop over molten patches.
+Visual: Cheese moves slowly, arms out for balance, eyes locked on the next safe tile.
+SCENE 3
+Narration: Cheese inches forward, his cautious creep turns into a goofy shuffle.
+Visual: Cheese navigates platforms slowly, his shuffle becomes an impromptu dance that makes others smile.
+SCENE 4
+Narration: A friend calls from a high platform. Cheese builds a bridge of blocks, friend crosses safely.
+Visual: Cheese stacks rainbow blocks, friend crosses, both cheer.
+SCENE 5
+Narration: Town crosses together walking backwards as lava fades into colorful slime.
+Visual: Everyone moves in reverse into a glittering sunset, Cheese winks.
