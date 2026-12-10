@@ -1,0 +1,184 @@
+{
+  "shots": {
+    "fps": 30,
+    "width": 720,
+    "height": 960,
+    "shots": [
+      {
+        "id": "01_lava",
+        "frames": 90,
+        "set": "lavaTown",
+        "setParams": {
+          "bowls": null
+        },
+        "look": "NIGHT",
+        "actors": [
+          {
+            "character": "Cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 36, "v": "eyesClosedTalk"},
+              {"f": 61, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 88, "pos": [0, 4.5, 0.64], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {"focus": [0, 0, 10], "extent": 44},
+        "vfx": [
+          {"type": "cloud", "pos": [0, 11.5, -7], "size": 15, "dark": 0.5, "rain": 0.6},
+          {"type": "water", "pos": [0, 0.04, 0], "size": [4, 4], "deep": "#2a3a4a", "light": "#4a6a7a", "line": "#6a8a9a", "lineAmount": 0.4}
+        ],
+        "crowds": []
+      },
+      {
+        "id": "02_lava",
+        "frames": 80,
+        "set": "lavaTown",
+        "setParams": {
+          "bowls": null
+        },
+        "look": "NIGHT",
+        "actors": [
+          {
+            "character": "Cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 30, "v": "eyesClosedTalk"},
+              {"f": 60, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 80, "pos": [0, 4.5, 0.5], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {"focus": [0, 0, 10], "extent": 44},
+        "vfx": [
+          {"type": "cloud", "pos": [0, 11.5, -7], "size": 15, "dark": 0.5, "rain": 0.6},
+          {"type": "water", "pos": [0, 0.04, 0], "size": [4, 4], "deep": "#2a3a4a", "light": "#4a6a7a", "line": "#6a8a9a", "lineAmount": 0.4}
+        ],
+        "crowds": []
+      },
+      {
+        "id": "03_lava",
+        "frames": 70,
+        "set": "lavaTown",
+        "setParams": {
+          "bowls": null
+        },
+        "look": "NIGHT",
+        "actors": [
+          {
+            "character": "Cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 35, "v": "eyesClosedTalk"},
+              {"f": 65, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 70, "pos": [0, 4.5, 0.4], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {"focus": [0, 0, 10], "extent": 44},
+        "vfx": [
+          {"type": "cloud", "pos": [0, 11.5, -7], "size": 15, "dark": 0.5, "rain": 0.6},
+          {"type": "water", "pos": [0, 0.04, 0], "size": [4, 4], "deep": "#2a3a4a", "light": "#4a6a7a", "line": "#6a8a9a", "lineAmount": 0.4}
+        ],
+        "crowds": []
+      },
+      {
+        "id": "04_lava",
+        "frames": 85,
+        "set": "lavaTown",
+        "setParams": {
+          "bowls": null
+        },
+        "look": "NIGHT",
+        "actors": [
+          {
+            "character": "Cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 40, "v": "eyesClosedTalk"},
+              {"f": 70, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 85, "pos": [0, 4.5, 0.7], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {"focus": [0, 0, 10], "extent": 44},
+        "vfx": [
+          {"type": "cloud", "pos": [0, 11.5, -7], "size": 15, "dark": 0.5, "rain": 0.6},
+          {"type": "water", "pos": [0, 0.04, 0], "size": [4, 4], "deep": "#2a3a4a", "light": "#4a6a7a", "line": "#6a8a9a", "lineAmount": 0.4}
+        ],
+        "crowds": []
+      },
+      {
+        "id": "05_lava",
+        "frames": 95,
+        "set": "lavaTown",
+        "setParams": {
+          "bowls": null
+        },
+        "look": "NIGHT",
+        "actors": [
+          {
+            "character": "Cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 45, "v": "eyesClosedTalk"},
+              {"f": 75, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 95, "pos": [0, 4.5, 0.8], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {"focus": [0, 0, 10], "extent": 44},
+        "vfx": [
+          {"type": "cloud", "pos": [0, 11.5, -7], "size": 15, "dark": 0.5, "rain": 0.6},
+          {"type": "water", "pos": [0, 0.04, 0], "size": [4, 4], "deep": "#2a3a4a", "light": "#4a6a7a", "line": "#6a8a9a", "lineAmount": 0.4}
+        ],
+        "crowds": []
+      }
+    ]
+  }
+}
