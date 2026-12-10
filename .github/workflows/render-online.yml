@@ -4,6 +4,9 @@ name: Render video online
 # One full render on the GPU-less CI runner takes ~10 h; 8 parallel parts take ~1-1.5 h.
 # Run: gh workflow run render-online.yml -f project=<name>
 
+env:
+  NODE_OPTIONS: '--no-deprecation'
+
 on:
   workflow_dispatch:
     inputs:
