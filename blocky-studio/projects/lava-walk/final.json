@@ -1,1 +1,258 @@
-{}
+{
+  "shots": {
+    "fps": 30,
+    "width": 720,
+    "height": 960,
+    "shots": [
+      {
+        "id": "01_lava",
+        "frames": 90,
+        "set": "volcano",
+        "setParams": {
+          "erupt": true
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "neutralTalk"},
+              {"f": 30, "v": "surprisedTalk"},
+              {"f": 60, "v": "determinedTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 89, "pos": [0, 4.5, 0.64], "target": [0, 4.5, 8], "ease": "linear"}
+          ]
+        },
+        "shadow": {
+          "focus": [0, 0, 10],
+          "extent": 44
+        },
+        "vfx": [
+          {
+            "type": "fireGlow",
+            "pos": [0, 0.5, 0],
+            "intensity": 0.8,
+            "color": "#ff6600"
+          },
+          {
+            "type": "props",
+            "items": [
+              {"shape": "box", "pos": [-7.8, 0.7, -9], "size": [1.4, 1.4, 1.4], "color": "#8b4513", "rotY": 20},
+              {"shape": "box", "pos": [-7.6, 1.9, -8.8], "size": [1.2, 2.2, 1.2], "color": "#a0522d", "rotY": -15}
+            ]
+          }
+        ],
+        "crowds": [],
+        "lookOverrides": {}
+      },
+      {
+        "id": "02_town",
+        "frames": 90,
+        "set": "volcano",
+        "setParams": {
+          "erupt": true
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "cheese",
+            "pos": [2, 10],
+            "yaw": -0.3,
+            "faces": [
+              {"f": 0, "v": "determinedTalk"},
+              {"f": 45, "v": "neutralTalk"}
+            ],
+            "look": [0.1, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [3, 4.5, 0], "target": [2, 4.5, 8]},
+            {"f": 89, "pos": [2.5, 4.5, 0.5], "target": [2, 4.5, 8], "ease": "easeOut"}
+          ]
+        },
+        "shadow": {
+          "focus": [0, 0, 10],
+          "extent": 44
+        },
+        "vfx": [
+          {
+            "type": "fireGlow",
+            "pos": [0, 0.5, 0],
+            "intensity": 0.6,
+            "color": "#ff8800"
+          },
+          {
+            "type": "props",
+            "items": [
+              {"shape": "box", "pos": [5, 0.5, 10], "size": [2, 0.5, 4], "color": "#cd853f", "rotY": 0}
+            ]
+          }
+        ],
+        "crowds": [],
+        "lookOverrides": {}
+      },
+      {
+        "id": "03_run",
+        "frames": 90,
+        "set": "volcano",
+        "setParams": {
+          "erupt": true
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "scaredTalk"},
+              {"f": 30, "v": "panicTalk"},
+              {"f": 60, "v": "surprisedTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 50,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, -2], "target": [0, 4.5, 6]},
+            {"f": 89, "pos": [0, 4.5, 2], "target": [0, 4.5, 10], "ease": "linear"}
+          ]
+        },
+        "shadow": {
+          "focus": [0, 0, 10],
+          "extent": 44
+        },
+        "vfx": [
+          {
+            "type": "fireGlow",
+            "pos": [0, 0.5, 0],
+            "intensity": 1.0,
+            "color": "#ff4400"
+          },
+          {
+            "type": "props",
+            "items": [
+              {"shape": "cylinder", "pos": [-3, 0.3, -2], "size": [0.5, 0.5, 0.5], "color": "#ff6600", "rotY": 0}
+            ]
+          }
+        ],
+        "crowds": [],
+        "lookOverrides": {}
+      },
+      {
+        "id": "04_slime",
+        "frames": 90,
+        "set": "volcano",
+        "setParams": {
+          "erupt": false
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "surprisedTalk"},
+              {"f": 30, "v": "laughTalk"},
+              {"f": 60, "v": "happyTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 2], "target": [0, 4.5, 10]},
+            {"f": 89, "pos": [0, 4.5, 0], "target": [0, 4.5, 8], "ease": "easeIn"}
+          ]
+        },
+        "shadow": {
+          "focus": [0, 0, 10],
+          "extent": 44
+        },
+        "vfx": [
+          {
+            "type": "fireGlow",
+            "pos": [0, 0.5, 0],
+            "intensity": 0.3,
+            "color": "#ffaa00"
+          },
+          {
+            "type": "props",
+            "items": [
+              {"shape": "sphere", "pos": [0, 0.2, 2], "size": [1, 1, 1], "color": "#ff69b4", "rotY": 0},
+              {"shape": "sphere", "pos": [1, 0.2, 3], "size": [0.8, 0.8, 0.8], "color": "#00ffff", "rotY": 0},
+              {"shape": "sphere", "pos": [-1, 0.2, 2.5], "size": [0.9, 0.9, 0.9], "color": "#ffff00", "rotY": 0}
+            ]
+          }
+        ],
+        "crowds": [],
+        "lookOverrides": {}
+      },
+      {
+        "id": "05_dance",
+        "frames": 90,
+        "set": "volcano",
+        "setParams": {
+          "erupt": false
+        },
+        "look": "FIRE_WARM",
+        "actors": [
+          {
+            "character": "cheese",
+            "pos": [0, 10],
+            "yaw": 0,
+            "faces": [
+              {"f": 0, "v": "happyTalk"},
+              {"f": 30, "v": "laughTalk"},
+              {"f": 60, "v": "neutralTalk"}
+            ],
+            "look": [0, -0.05]
+          }
+        ],
+        "camera": {
+          "fov": 47,
+          "keys": [
+            {"f": 0, "pos": [0, 4.5, 0], "target": [0, 4.5, 8]},
+            {"f": 89, "pos": [-0.5, 4.5, 0.5], "target": [0, 4.5, 8], "ease": "easeOut"}
+          ]
+        },
+        "shadow": {
+          "focus": [0, 0, 10],
+          "extent": 44
+        },
+        "vfx": [
+          {
+            "type": "fireGlow",
+            "pos": [0, 0.5, 0],
+            "intensity": 0.2,
+            "color": "#ffcc00"
+          },
+          {
+            "type": "props",
+            "items": [
+              {"shape": "sphere", "pos": [0, 0.2, 2], "size": [1, 1, 1], "color": "#ff69b4", "rotY": 0},
+              {"shape": "sphere", "pos": [1, 0.2, 3], "size": [0.8, 0.8, 0.8], "color": "#00ffff", "rotY": 0},
+              {"shape": "sphere", "pos": [-1, 0.2, 2.5], "size": [0.9, 0.9, 0.9], "color": "#ffff00", "rotY": 0}
+            ]
+          }
+        ],
+        "crowds": [],
+        "lookOverrides": {}
+      }
+    ]
+  }
+}
