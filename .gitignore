@@ -4,6 +4,7 @@ node_modules/
 
 # Render output - finished videos come back as GitHub "Artifacts", not commits
 blocky-studio/out/
+export/
 check.png
 
 # Headless browser cache downloaded during setup
@@ -12,3 +13,6 @@ chrome-headless-shell/
 # OS noise
 Thumbs.db
 .DS_Store
+
+blocky-studio/scripts/voice_engine.py
+blocky-studio/voices/

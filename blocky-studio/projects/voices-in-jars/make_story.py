@@ -31,7 +31,13 @@ FOG = {
         "hemi": {"sky": "#dfe6ff", "ground": "#9a948c", "intensity": 0.95},
         "key": {"color": "#fff0d8", "intensity": 3.0, "from": [0.55, 0.62, 0.6], "shadow": True},
     },
-    "post": {"bloom": {"strength": 0.28, "radius": 0.6, "threshold": 0.95}},
+    "post": {
+        "toneMapping": "none",
+        "exposure": 1.0,
+        "bloom": {"strength": 0.28, "radius": 0.6, "threshold": 0.95},
+        "ao": {"radius": 1.2, "intensity": 1.0},
+        "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 1.0, 1.0], "gamma": 1, "vignette": 0},
+    },
 }
 PLAZA_DAY = {
     "sky": BLUE_SKY,
@@ -40,7 +46,13 @@ PLAZA_DAY = {
         "hemi": {"sky": "#dfe6ff", "ground": "#9a948c", "intensity": 1.0},
         "key": {"color": "#fff0d8", "intensity": 2.9, "from": [0.5, 0.62, 0.62], "shadow": True},
     },
-    "post": {"bloom": {"strength": 0.28, "radius": 0.6, "threshold": 0.95}},
+    "post": {
+        "toneMapping": "none",
+        "exposure": 1.0,
+        "bloom": {"strength": 0.28, "radius": 0.6, "threshold": 0.95},
+        "ao": {"radius": 1.2, "intensity": 1.0},
+        "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 1.0, 1.0], "gamma": 1, "vignette": 0},
+    },
 }
 DUSK = {
     "sky": {
@@ -59,7 +71,13 @@ DUSK = {
         "hemi": {"sky": "#c79ab4", "ground": "#4a2a30", "intensity": 1.05},
         "key": {"color": "#ffc4a4", "intensity": 2.3, "from": [0.4, 0.5, 0.8], "shadow": True},
     },
-    "post": {"bloom": {"strength": 0.30, "radius": 0.65, "threshold": 0.94}},
+    "post": {
+        "toneMapping": "none",
+        "exposure": 1.0,
+        "bloom": {"strength": 0.30, "radius": 0.65, "threshold": 0.94},
+        "ao": {"radius": 1.2, "intensity": 1.0},
+        "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 1.0, 1.0], "gamma": 1, "vignette": 0},
+    },
 }
 NIGHT_POST = {
     "toneMapping": "none",
@@ -101,7 +119,13 @@ KITCH_L = {
         "hemi": {"sky": "#e6ddd2", "ground": "#8a7a6a", "intensity": 1.85},
         "key": {"color": "#fff0dc", "intensity": 1.9, "from": [0.5, 0.8, 0.7], "shadow": True},
     },
-    "post": {"bloom": {"strength": 0.24, "radius": 0.55, "threshold": 0.95}},
+    "post": {
+        "toneMapping": "none",
+        "exposure": 1.0,
+        "bloom": {"strength": 0.24, "radius": 0.55, "threshold": 0.95},
+        "ao": {"radius": 1.2, "intensity": 1.0},
+        "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 1.0, 1.0], "gamma": 1, "vignette": 0},
+    },
 }
 SIGN_AWAY = {
     "sign": {

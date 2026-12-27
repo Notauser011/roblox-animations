@@ -22,8 +22,8 @@ import type { Mouth } from "../avatar/faces";
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
-const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
-const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
+const SAMPLES = 2; // lightweight motion blur for CPU WebGL on true whip-pans only
+const BLUR_DEG = 2.0, BLUR_MOVE = 1.2; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
 type Built = { stage: Stage; spec: ShotSpec; cam: CameraSpec; start: number; update: (local: number) => void; seed: number };
 
@@ -35,7 +35,22 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     if (!spec.framing) throw new Error(`shot ${spec.id}: give it "framing" (recommended) or explicit "camera" keys`);
     return framingCamera(spec.framing, spec);
   })();
-  const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  const base = looks.get(spec.look);
+  const ov = (spec.lookOverrides ?? {}) as Partial<typeof base>;
+  const look = {
+    ...base,
+    ...ov,
+    ...(ov.post
+      ? {
+          post: {
+            ...base.post,
+            ...ov.post,
+            bloom: { ...base.post.bloom, ...ov.post.bloom },
+            grade: { ...base.post.grade, ...ov.post.grade },
+          },
+        }
+      : {}),
+  } as ReturnType<typeof looks.get>;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];

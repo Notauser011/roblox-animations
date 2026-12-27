@@ -768,10 +768,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -1504,10 +1526,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -2272,10 +2316,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -3022,10 +3088,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -3740,10 +3828,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -4247,10 +4357,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -4888,10 +5020,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -5575,10 +5729,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -6122,10 +6298,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -6693,10 +6891,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -7226,10 +7446,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -7736,10 +7978,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -8317,10 +8581,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -8826,10 +9112,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -9191,10 +9499,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -9647,10 +9977,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -10166,10 +10518,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -10924,10 +11298,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -11642,10 +12038,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -12256,10 +12674,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -12848,10 +13288,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.28,
        "radius": 0.6,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -13267,10 +13729,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -13616,10 +14100,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.24,
        "radius": 0.55,
        "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }
@@ -14266,10 +14772,32 @@
       }
      },
      "post": {
+      "toneMapping": "none",
+      "exposure": 1,
       "bloom": {
        "strength": 0.3,
        "radius": 0.65,
        "threshold": 0.94
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1,
+       "contrast": 1,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
       }
      }
     }

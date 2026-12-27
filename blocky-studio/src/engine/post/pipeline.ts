@@ -7,6 +7,8 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+
+const ENABLE_AO = false; // GTAOPass (16 samples/px) is too slow on CPU WebGL; characters already have contactShadow blobs
 export interface PostParams {
   /** "none" | "aces" | "agx" | "neutral" | "reinhard" */
   toneMapping: string;
@@ -91,12 +93,12 @@ export function makePipeline(
 ): EffectComposer {
   applyToneMapping(gl, post);
 
-  const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
+  const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 0 });
   const composer = new EffectComposer(gl, target);
   composer.setPixelRatio(1);
   composer.setSize(width, height);
   composer.addPass(new RenderPass(scene, camera));
-  if (post.ao && post.ao.intensity > 0) {
+  if (ENABLE_AO && post.ao && post.ao.intensity > 0) {
     // The pass builds its sampling-noise texture from Math.random, which differs in every render tab. Feed it a
     // seeded generator while it is constructed so every tab gets the same texture.
     const realRandom = Math.random;
