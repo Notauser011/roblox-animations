@@ -93,15 +93,6 @@
       ],
       "y": 4.2,
       "yaw": 0
-     },
-     {
-      "prop": "tray",
-      "at": [
-       1.6,
-       -6.2
-      ],
-      "y": 2.8,
-      "yaw": 4
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -356,15 +347,6 @@
       ],
       "y": 4.2,
       "yaw": 0
-     },
-     {
-      "prop": "tray",
-      "at": [
-       1.6,
-       -6.2
-      ],
-      "y": 2.8,
-      "yaw": 4
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -630,15 +612,6 @@
       ],
       "y": 4.2,
       "yaw": 0
-     },
-     {
-      "prop": "tray",
-      "at": [
-       1.6,
-       -6.2
-      ],
-      "y": 2.8,
-      "yaw": 4
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -901,15 +874,6 @@
       ],
       "y": 4.2,
       "yaw": 0
-     },
-     {
-      "prop": "tray",
-      "at": [
-       1.6,
-       -6.2
-      ],
-      "y": 2.8,
-      "yaw": 4
      }
     ],
     "look": "INTERIOR_NEUTRAL",

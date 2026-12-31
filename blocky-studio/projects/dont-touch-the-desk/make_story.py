@@ -91,9 +91,7 @@ shots = [
                 {"u": 1, "pos": [0.8, 5.8, 11.8], "target": [-1.0, 3.5, -3.2], "ease": "linear"},
             ],
         },
-        extra_props=[
-            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
-        ],
+        extra_props=[],
         sfx=filter_sfx(ev("bell_pop", 0, -4)),
     ),
     # Beat 2 (6-13s): Medium close-up — Cheese sneaks over to the teacher's desk.
@@ -115,9 +113,7 @@ shots = [
                 {"u": 1, "pos": [3.8, 4.6, 2.2], "target": [-1.2, 3.7, -4.2], "ease": "linear"},
             ],
         },
-        extra_props=[
-            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
-        ],
+        extra_props=[],
         sfx=filter_sfx(ev("whoosh_quick", 0, -4), ev("pop_soft_in", 20, -4)),
     ),
     # Beat 3 (13-20s): Cheese holds the jar and places a red apple on the teacher's desk.
@@ -139,9 +135,7 @@ shots = [
                 {"u": 1, "pos": [2.8, 4.5, 1.8], "target": [-1.1, 3.8, -5.4], "ease": "linear"},
             ],
         },
-        extra_props=[
-            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
-        ],
+        extra_props=[],
         sfx=filter_sfx(ev("pop_b", 6, -3), ev("click", 25, -4)),
     ),
     # Beat 4 (20-25s): Door clicks open — shocked Cheese hides the jar and defends the apple.
@@ -164,9 +158,7 @@ shots = [
             ],
             "shake": [{"f0": 0, "f1": 10, "ampDeg": [0.4, 0.4], "mode": "alt", "decay": 0.75}],
         },
-        extra_props=[
-            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
-        ],
+        extra_props=[],
         sfx=filter_sfx(ev("click", 0, 0), ev("bell_pop", 2, -2)),
     ),
 ]
