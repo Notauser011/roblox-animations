@@ -1,5 +1,6 @@
 {
   "skin": "#f6efdd",
+  "glossy": true,
   "hair": {
     "style": "spikyTop",
     "color": "#f2a90e"

@@ -1,0 +1,34 @@
+{
+  "id": "classroom_test",
+  "kind": "indoor",
+  "bounds": { "width": 26, "depth": 20, "height": 11, "floorY": 0 },
+  "palette": {
+    "floor": "#c6a478",
+    "wall": "#efe9dc",
+    "trim": "#7a5838",
+    "ceiling": "#f7f5f0",
+    "sky": "#b8d6f4"
+  },
+  "actors": [
+    { "id": "cheese_hero", "character": "data/main-character.json", "pos": [0, -3.5], "yaw": 0 }
+  ],
+  "objects": [
+    { "id": "blackboard_main", "prop": "blackboard_with_tray", "mount": { "type": "wall", "wall": "north", "offsetAlongWall": 0, "heightY": 5.4 } },
+    { "id": "clock_main", "prop": "wall_clock", "mount": { "type": "wall", "wall": "north", "offsetAlongWall": 8.2, "heightY": 7.8 } },
+    { "id": "poster_rules", "prop": "poster_frame", "mount": { "type": "wall", "wall": "north", "offsetAlongWall": -8.2, "heightY": 5.6 } },
+    { "id": "window_left", "prop": "window_frame", "mount": { "type": "wall", "wall": "west", "offsetAlongWall": -2.5, "heightY": 5.8 } },
+    { "id": "door_right", "prop": "door_frame", "mount": { "type": "wall", "wall": "east", "offsetAlongWall": 4.0, "heightY": 3.1 } },
+    { "id": "lamp_left", "prop": "ceiling_lamp", "mount": { "type": "ceiling", "x": -5.5, "z": 0 } },
+    { "id": "lamp_right", "prop": "ceiling_lamp", "mount": { "type": "ceiling", "x": 5.5, "z": 0 } },
+    { "id": "teacher_table", "prop": "wooden_table", "mount": { "type": "floor", "x": 0, "z": -6.2, "rotY": 0 } },
+    { "id": "bookshelf_corner", "prop": "bookshelf_with_books", "mount": { "type": "floor", "x": 9.8, "z": -8.6, "rotY": 0 } },
+    { "id": "plant_corner", "prop": "potted_plant", "mount": { "type": "floor", "x": -10.5, "z": -8.0 } },
+    { "id": "desk_1", "prop": "student_desk", "mount": { "type": "floor", "x": -5.5, "z": 0.8 } },
+    { "id": "chair_1", "prop": "chair", "mount": { "type": "floor", "x": -5.5, "z": 3.2 } },
+    { "id": "desk_2", "prop": "student_desk", "mount": { "type": "floor", "x": 0.0, "z": 0.8 } },
+    { "id": "chair_2", "prop": "chair", "mount": { "type": "floor", "x": 0.0, "z": 3.2 } },
+    { "id": "desk_3", "prop": "student_desk", "mount": { "type": "floor", "x": 5.5, "z": 0.8 } },
+    { "id": "chair_3", "prop": "chair", "mount": { "type": "floor", "x": 5.5, "z": 3.2 } },
+    { "id": "hero_jar", "prop": "glass_jar_with_lid", "mount": { "type": "on_surface", "target": "teacher_table", "offsetX": -1.8, "offsetZ": 0.2 } }
+  ]
+}

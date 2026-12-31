@@ -457,14 +457,158 @@ held("bread", (color) => {
   return g;
 });
 
+// ---- movie-set dressing pack (reusable, grounded at y = 0) -------------------
+props.add("mailbox", (p) => {
+  const g = new THREE.Group();
+  const post = std({ color: p.postColor ?? "#4a3a2a" });
+  const body = std({ color: p.color ?? "#c83830", roughness: 0.45, metalness: 0.25 });
+  g.add(box(0.32, 3.2, 0.32, post, 0, 1.6, 0));
+  g.add(box(1.5, 1.0, 2.0, body, 0, 3.55, 0.1));
+  g.add(box(0.12, 0.65, 0.35, std({ color: "#e8b400" }), 0.82, 3.7, 0.2)); // flag
+  return g;
+});
+
+props.add("trashCan", (p) => {
+  const g = new THREE.Group();
+  const metal = std({ color: p.color ?? "#586068", roughness: 0.42, metalness: 0.5 });
+  g.add(cyl(1.05, 0.88, 2.6, metal, 0, 1.3, 0, 12));
+  g.add(cyl(1.12, 1.12, 0.22, std({ color: "#42484e", roughness: 0.4, metalness: 0.55 }), 0, 2.71, 0, 12));
+  g.add(box(0.55, 0.18, 0.16, std({ color: "#2d3136", metalness: 0.6 }), 0, 2.88, 0));
+  return g;
+});
+
+props.add("fireHydrant", (p) => {
+  const g = new THREE.Group();
+  const red = std({ color: p.color ?? "#d02820", roughness: 0.38, metalness: 0.25 });
+  g.add(cyl(0.62, 0.72, 0.35, red, 0, 0.175, 0, 10));
+  g.add(cyl(0.46, 0.5, 1.85, red, 0, 1.25, 0, 10));
+  g.add(cyl(0.56, 0.56, 0.25, red, 0, 2.25, 0, 10));
+  g.add(cyl(0.18, 0.18, 0.6, red, 0, 2.55, 0, 8));
+  for (const sx of [-1, 1]) {
+    const cap = cyl(0.2, 0.2, 0.35, std({ color: "#b82018", metalness: 0.3 }), sx * 0.55, 1.55, 0, 8);
+    cap.rotation.z = Math.PI / 2;
+    g.add(cap);
+  }
+  return g;
+});
+
+props.add("flowerPot", (p) => {
+  const g = new THREE.Group();
+  const clay = std({ color: p.potColor ?? "#b85a38", roughness: 0.75 });
+  const leaf = std({ color: p.leafColor ?? "#428a38", flatShading: true });
+  const bloom = std({ color: p.color ?? "#f0c420" });
+  g.add(cyl(0.85, 0.58, 1.2, clay, 0, 0.6, 0, 10));
+  g.add(cyl(0.76, 0.76, 0.12, std({ color: "#4a3222" }), 0, 1.18, 0, 10));
+  for (const [x, z, h] of [[-0.28, -0.15, 0.9], [0.26, 0.1, 1.15], [0, -0.25, 0.75]] as const) {
+    g.add(cyl(0.06, 0.08, h, leaf, x, 1.2 + h / 2, z, 6));
+    g.add(sh(new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), bloom)).translateX(x).translateY(1.25 + h).translateZ(z));
+  }
+  return g;
+});
+
+props.add("trafficCone", (p) => {
+  const g = new THREE.Group();
+  const orange = std({ color: p.color ?? "#f06818", roughness: 0.45 });
+  g.add(box(1.5, 0.18, 1.5, std({ color: "#28282c" }), 0, 0.09, 0));
+  g.add(cyl(0.18, 0.58, 2.0, orange, 0, 1.18, 0, 10));
+  g.add(cyl(0.32, 0.4, 0.3, std({ color: "#f4f4f0" }), 0, 1.35, 0, 10));
+  return g;
+});
+
+props.add("fountain", (p) => {
+  const g = new THREE.Group();
+  const stone = std({ color: p.color ?? "#a8a49c", flatShading: true });
+  const water = std({ color: "#4aa8d8", roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.86 });
+  const R = p.radius ?? 4.2;
+  g.add(cyl(R, R + 0.2, 1.3, stone, 0, 0.65, 0, 18));
+  g.add(cyl(R - 0.38, R - 0.38, 0.18, water, 0, 1.28, 0, 18));
+  g.add(cyl(0.85, 1.15, 2.6, stone, 0, 2.0, 0, 12));
+  g.add(cyl(1.8, 0.6, 0.45, stone, 0, 3.4, 0, 14));
+  g.add(cyl(1.55, 1.55, 0.12, water, 0, 3.6, 0, 14));
+  g.add(cyl(0.35, 0.45, 1.1, stone, 0, 4.15, 0, 10));
+  return g;
+});
+
+props.add("statue", (p) => {
+  const g = new THREE.Group();
+  const stone = std({ color: p.color ?? "#b8b4aa", flatShading: true, roughness: 0.65 });
+  g.add(box(2.8, 2.2, 2.8, stone, 0, 1.1, 0));
+  g.add(box(3.2, 0.35, 3.2, stone, 0, 2.35, 0));
+  g.add(box(1.5, 2.0, 0.9, stone, 0, 3.55, 0)); // torso
+  g.add(sh(new THREE.Mesh(new THREE.SphereGeometry(0.58, 12, 10), stone)).translateY(5.15)); // head
+  return g;
+});
+
+props.add("bookshelf", (p) => {
+  const g = new THREE.Group();
+  const wood = std({ color: p.color ?? "#7a5434" });
+  const W = p.width ?? 6, H = p.height ?? 7.2, D = 1.6;
+  g.add(box(W, H, 0.25, wood, 0, H / 2, -D / 2 + 0.12));
+  for (const sx of [-1, 1]) g.add(box(0.28, H, D, wood, sx * (W / 2 - 0.14), H / 2, 0));
+  const bookColors = ["#c83830", "#3868a8", "#3e8848", "#d8a028", "#784898"];
+  for (let i = 0; i < 4; i++) {
+    const y = 0.25 + i * (H / 4);
+    g.add(box(W, 0.24, D, wood, 0, y, 0));
+    if (i < 3) {
+      for (let b = 0; b < 7; b++) {
+        const bh = 1.0 + ((i * 5 + b * 3) % 3) * 0.22;
+        g.add(box(0.55, bh, 1.0, std({ color: bookColors[(i + b) % bookColors.length] }), -W / 2 + 0.7 + b * ((W - 1.4) / 6), y + 0.12 + bh / 2, 0.05));
+      }
+    }
+  }
+  g.add(box(W, 0.28, D, wood, 0, H, 0));
+  return g;
+});
+
+props.add("bed", (p) => {
+  const g = new THREE.Group();
+  const wood = std({ color: p.frameColor ?? "#6e4c30" });
+  const sheet = std({ color: p.color ?? "#d84c44" });
+  const W = p.width ?? 4.8, L = p.length ?? 7.6;
+  g.add(box(W, 1.1, L, wood, 0, 0.55, 0));
+  g.add(box(W - 0.25, 0.55, L - 0.25, std({ color: "#f2eee6" }), 0, 1.35, 0));
+  g.add(box(W - 0.18, 0.42, L * 0.68, sheet, 0, 1.48, L * 0.14));
+  g.add(box(W * 0.65, 0.42, 1.35, std({ color: "#f6f2ea" }), 0, 1.78, -L / 2 + 1.05)); // pillow
+  g.add(box(W + 0.15, 2.8, 0.35, wood, 0, 1.4, -L / 2 - 0.1)); // headboard
+  return g;
+});
+
+props.add("desk", (p) => {
+  const g = new THREE.Group();
+  const wood = std({ color: p.color ?? "#9a7248" });
+  const L = p.length ?? 6.2, W = p.width ?? 3.0, H = p.height ?? 3.0;
+  g.add(box(L, 0.26, W, wood, 0, H, 0));
+  for (const sx of [-1, 1]) g.add(box(0.32, H, W - 0.3, wood, sx * (L / 2 - 0.3), H / 2, 0));
+  g.add(box(1.6, 0.12, 1.1, std({ color: "#282c32", roughness: 0.35 }), 0, H + 0.19, -0.35)); // laptop base
+  g.add(box(1.6, 1.0, 0.1, std({ color: "#343c46", emissive: "#5890c8", emissiveIntensity: 0.35 }), 0, H + 0.72, -0.88).rotateX(-12 * d2r));
+  return g;
+});
+
+props.add("tvStand", (p) => {
+  const g = new THREE.Group();
+  const wood = std({ color: p.color ?? "#4a3e36" });
+  g.add(box(6.4, 1.8, 2.0, wood, 0, 0.9, 0));
+  g.add(box(4.8, 2.8, 0.22, std({ color: "#1c2026", emissive: p.screenColor ?? "#263a52", emissiveIntensity: 0.45 }), 0, 3.35, 0));
+  g.add(box(0.8, 0.28, 0.6, std({ color: "#181a1e" }), 0, 1.94, 0));
+  return g;
+});
+
+/** Shift an object vertically so its world bounding-box bottom rests cleanly at `targetY` (zero floating objects). */
+export const groundToY = (obj: THREE.Object3D, targetY = 0) => {
+  obj.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(obj);
+  if (Number.isFinite(b.min.y)) obj.position.y += targetY - b.min.y;
+};
+
 /** place a shot's "props" list into the scene; per-prop params ride through passthrough */
 export const placeProps = (scene: THREE.Scene, list: { prop: string; at: [number, number]; y?: number; yaw?: number; scale?: number }[] | undefined) => {
   for (const q of list ?? []) {
     const g = props.get(q.prop)(q as Record<string, any>);
-    g.position.set(q.at[0], q.y ?? 0, q.at[1]);
+    g.position.set(q.at[0], 0, q.at[1]);
     g.rotation.y = THREE.MathUtils.degToRad(q.yaw ?? 0);
     if (q.scale && q.scale !== 1) g.scale.setScalar(q.scale);
     g.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    groundToY(g, q.y ?? 0);
     scene.add(g);
   }
 };

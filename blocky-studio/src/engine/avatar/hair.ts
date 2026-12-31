@@ -63,10 +63,22 @@ export const buildHair = (style: HairStyle, color: string) => {
     case "curly": // H07
       for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
       break;
-    case "spikyTop": // H08
-      add(grp, cap(R, 0.3), mat, [0, 0.92, 0]);
-      for (let i = 0; i < 7; i++) add(grp, spike, mat, [Math.cos(i * 0.9) * 0.3, 1.32, Math.sin(i * 0.9) * 0.3], [0, i, 0], [0.9, 1.3, 0.9]);
+    case "spikyTop": { // H08: glossy layered golden-yellow anime hair locks sweeping across forehead & crown
+      const glossyBase = new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.24 });
+      const glossyTip = new THREE.MeshPhysicalMaterial({ color: "#ffe040", roughness: 0.24, metalness: 0.06, clearcoat: 0.65, clearcoatRoughness: 0.2 });
+      add(grp, cap(R + 0.02, 0.42, 18), glossyBase, [0, 0.88, -0.02]);
+      // Layered crown spikes
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI * 2) / 8;
+        const m = i % 2 === 0 ? glossyBase : glossyTip;
+        add(grp, spike, m, [Math.cos(a) * 0.34, 1.24, Math.sin(a) * 0.34], [Math.sin(a) * 0.45, a, -Math.cos(a) * 0.45], [1.15, 1.45, 0.95]);
+      }
+      // Sweeping forehead bangs
+      for (const [x, rz] of [[-0.32, 0.38], [0, 0.14], [0.3, -0.28]] as const) {
+        add(grp, spike, glossyTip, [x, 1.0, 0.48], [1.35, 0, rz], [1.1, 1.15, 0.72]);
+      }
       break;
+    }
     case "rainHat": // a domed hat with a wide brim, lower at the back
       mat.flatShading = false;
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);

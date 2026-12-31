@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "models": [
+    {
+      "id": "wooden_table",
+      "category": "furniture",
+      "file": "src/engine/props/furniture/wooden_table.ts",
+      "approxSize": [8.0, 3.2, 4.0],
+      "supportedMounts": ["floor"],
+      "tags": ["classroom", "kitchen", "wood", "surface", "table"]
+    },
+    {
+      "id": "student_desk",
+      "category": "furniture",
+      "file": "src/engine/props/furniture/student_desk.ts",
+      "approxSize": [3.6, 2.8, 2.4],
+      "supportedMounts": ["floor"],
+      "tags": ["classroom", "school", "desk", "surface"]
+    },
+    {
+      "id": "chair",
+      "category": "furniture",
+      "file": "src/engine/props/furniture/chair.ts",
+      "approxSize": [2.2, 3.6, 2.2],
+      "supportedMounts": ["floor"],
+      "tags": ["classroom", "bedroom", "seating", "wood"]
+    },
+    {
+      "id": "bookshelf_with_books",
+      "category": "furniture",
+      "file": "src/engine/props/furniture/bookshelf_with_books.ts",
+      "approxSize": [6.0, 7.6, 1.8],
+      "supportedMounts": ["floor"],
+      "tags": ["classroom", "bedroom", "shop", "books", "storage"]
+    },
+    {
+      "id": "blackboard_with_tray",
+      "category": "wall",
+      "file": "src/engine/props/wall/blackboard_with_tray.ts",
+      "approxSize": [11.0, 4.8, 0.55],
+      "supportedMounts": ["wall"],
+      "tags": ["classroom", "school", "chalk", "wall"]
+    },
+    {
+      "id": "wall_clock",
+      "category": "wall",
+      "file": "src/engine/props/wall/wall_clock.ts",
+      "approxSize": [2.0, 2.0, 0.3],
+      "supportedMounts": ["wall"],
+      "tags": ["classroom", "bedroom", "shop", "clock", "wall"]
+    },
+    {
+      "id": "poster_frame",
+      "category": "wall",
+      "file": "src/engine/props/wall/poster_frame.ts",
+      "approxSize": [2.8, 3.6, 0.22],
+      "supportedMounts": ["wall"],
+      "tags": ["classroom", "bedroom", "decor", "wall"]
+    },
+    {
+      "id": "window_frame",
+      "category": "architecture",
+      "file": "src/engine/props/architecture/window_frame.ts",
+      "approxSize": [4.6, 4.2, 0.45],
+      "supportedMounts": ["wall"],
+      "tags": ["architecture", "window", "glass", "wall"]
+    },
+    {
+      "id": "door_frame",
+      "category": "architecture",
+      "file": "src/engine/props/architecture/door_frame.ts",
+      "approxSize": [3.6, 6.2, 0.48],
+      "supportedMounts": ["wall", "floor"],
+      "tags": ["architecture", "door", "entrance"]
+    },
+    {
+      "id": "glass_jar_with_lid",
+      "category": "dressing",
+      "file": "src/engine/props/dressing/glass_jar_with_lid.ts",
+      "approxSize": [0.95, 1.35, 0.95],
+      "supportedMounts": ["on_surface", "held"],
+      "tags": ["jar", "glass", "story_prop", "classroom", "kitchen"]
+    },
+    {
+      "id": "potted_plant",
+      "category": "dressing",
+      "file": "src/engine/props/dressing/potted_plant.ts",
+      "approxSize": [1.8, 2.8, 1.8],
+      "supportedMounts": ["floor", "on_surface"],
+      "tags": ["plant", "decor", "nature", "classroom", "bedroom"]
+    },
+    {
+      "id": "ceiling_lamp",
+      "category": "lighting",
+      "file": "src/engine/props/lighting/ceiling_lamp.ts",
+      "approxSize": [3.2, 1.4, 3.2],
+      "supportedMounts": ["ceiling"],
+      "tags": ["lighting", "lamp", "ceiling", "indoor"]
+    }
+  ]
+}

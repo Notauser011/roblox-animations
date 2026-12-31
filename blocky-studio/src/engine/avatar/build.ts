@@ -38,17 +38,22 @@ export class Avatar {
 
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
+    const isCheeseHero = Boolean(def.glossy || (outfit.torso.kind === "hoodie" && outfit.torso.motif === "cheese"));
+    const bodyMat = (o: THREE.MeshStandardMaterialParameters) =>
+      isCheeseHero
+        ? new THREE.MeshPhysicalMaterial({ roughness: 0.28, metalness: 0.04, clearcoat: 0.65, clearcoatRoughness: 0.22, ...o })
+        : mat(o);
     this.root.add(this.lean);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
-    const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
+    const side = bodyMat({ map: torsoSide(outfit.torso) }), top = bodyMat({ color: outfit.torso.color });
+    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, bodyMat({ map: torsoFront(outfit.torso) }), side]));
     torso.position.y = 3;
     this.lean.add(torso);
 
-    const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = mat({ color: skin });
-    const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    const armM = bodyMat({ map: armSide(outfit, skin) }), armTop = bodyMat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = bodyMat({ color: skin });
+    const legM = bodyMat({ map: legSide(outfit, skin) }), legTop = bodyMat({ color: outfit.legs.color }), sole = bodyMat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
@@ -66,10 +71,34 @@ export class Avatar {
     }
 
     this.head.position.set(0, 3.96, 0);
-    this.headMat = mat({ roughness: 0.7 });
+    this.headMat = isCheeseHero
+      ? new THREE.MeshPhysicalMaterial({ roughness: 0.24, metalness: 0.02, clearcoat: 0.5, clearcoatRoughness: 0.2 })
+      : mat({ roughness: 0.7 });
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
     this.lean.add(this.head);
+
+    // 3D sculpted hoodie collar & white drawstrings with aglets for the Cheese mascot
+    if (isCheeseHero && outfit.torso.kind === "hoodie") {
+      const collarMat = bodyMat({ color: outfit.torso.color });
+      const collar = shadow(new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.14, 10, 24), collarMat));
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, 3.98, -0.02);
+      this.lean.add(collar);
+
+      if (outfit.torso.strings !== false) {
+        const cordMat = new THREE.MeshStandardMaterial({ color: "#f8f6f2", roughness: 0.45 });
+        const agletMat = new THREE.MeshStandardMaterial({ color: "#d8d4cc", metalness: 0.65, roughness: 0.3 });
+        for (const sx of [-0.26, 0.26]) {
+          const cord = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.72, 8), cordMat));
+          cord.position.set(sx, 3.55, 0.54);
+          this.lean.add(cord);
+          const aglet = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.12, 8), agletMat));
+          aglet.position.set(sx, 3.16, 0.54);
+          this.lean.add(aglet);
+        }
+      }
+    }
     this.setExpression(expression);
   }
 

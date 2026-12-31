@@ -1,9 +1,10 @@
 {
-  "skin": "#f6efdd",
-  "hair": { "style": "spikyTop", "color": "#f2a90e" },
+  "skin": "#f6efe6",
+  "glossy": true,
+  "hair": { "style": "spikyTop", "color": "#ffb800" },
   "outfit": {
-    "torso": { "kind": "hoodie", "color": "#ffc21c", "dots": "#f08c00", "motif": "cheese", "strings": true },
-    "sleeves": { "color": "#ffc21c", "dots": "#f08c00", "cuff": "#f2ede4" },
-    "legs": { "color": "#1d1a17", "accent": "#f08c00", "print": "cheese", "shoes": "#e8b400" }
+    "torso": { "kind": "hoodie", "color": "#ffc41a", "dots": "#f48c14", "motif": "cheese", "strings": true },
+    "sleeves": { "color": "#ffc41a", "dots": "#f48c14", "cuff": "#f6efe6" },
+    "legs": { "color": "#18181d", "accent": "#ffc41a", "print": "cheese", "shoes": "#ffc41a" }
   }
 }

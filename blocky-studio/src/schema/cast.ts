@@ -15,6 +15,7 @@ const torso = z.discriminatedUnion("kind", [
 
 export const characterDef = z.object({
   skin: hex,
+  glossy: z.boolean().optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({
     torso,
