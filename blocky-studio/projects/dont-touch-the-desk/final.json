@@ -1,0 +1,1239 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+   {
+    "id": "01_warning_wide",
+    "frames": 107,
+    "set": "kitchen",
+    "setParams": {
+     "chairs": [],
+     "table": null
+    },
+    "props": [
+     {
+      "prop": "wooden_table",
+      "at": [
+       0,
+       -6.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       0,
+       -9.8
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       -5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       -5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "bookshelf_with_books",
+      "at": [
+       11.2,
+       -5.2
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "potted_plant",
+      "at": [
+       -11.5,
+       -9.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "stack_of_test_papers",
+      "at": [
+       1.6,
+       -6.2
+      ],
+      "y": 2.8,
+      "yaw": 4
+     },
+     {
+      "prop": "glass_jar_with_lid",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.8,
+      "yaw": 0
+     },
+     {
+      "prop": "golden_cheese_slice",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.95,
+      "yaw": 12
+     }
+    ],
+    "look": "INTERIOR_NEUTRAL",
+    "actors": [
+     {
+      "character": "cheese",
+      "pos": [
+       -5.5,
+       5
+      ],
+      "yaw": 15,
+      "clips": [
+       {
+        "clip": "rest",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 45,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        7
+       ],
+       [
+        23,
+        31
+       ],
+       [
+        31,
+        37
+       ],
+       [
+        37,
+        43
+       ],
+       [
+        43,
+        48
+       ],
+       [
+        48,
+        55
+       ],
+       [
+        55,
+        64
+       ],
+       [
+        71,
+        78
+       ],
+       [
+        78,
+        89
+       ],
+       [
+        89,
+        101
+       ],
+       [
+        101,
+        107
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 52,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.5,
+        6.2,
+        13.5
+       ],
+       "target": [
+        -1.2,
+        3.6,
+        -2.5
+       ]
+      },
+      {
+       "f": 106,
+       "pos": [
+        0.8,
+        5.8,
+        11.8
+       ],
+       "target": [
+        -1,
+        3.5,
+        -3.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0,
+      2,
+      -2
+     ],
+     "extent": 28
+    },
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#eef4ff",
+       "ground": "#a89278",
+       "intensity": 1.8
+      },
+      "key": {
+       "color": "#fff2d8",
+       "intensity": 2.4,
+       "from": [
+        -0.6,
+        0.75,
+        0.65
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.22,
+       "radius": 0.55,
+       "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1.05,
+       "contrast": 1.02,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "02_sneak_over",
+    "frames": 102,
+    "set": "kitchen",
+    "setParams": {
+     "chairs": [],
+     "table": null
+    },
+    "props": [
+     {
+      "prop": "wooden_table",
+      "at": [
+       0,
+       -6.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       0,
+       -9.8
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       -5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       -5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "bookshelf_with_books",
+      "at": [
+       11.2,
+       -5.2
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "potted_plant",
+      "at": [
+       -11.5,
+       -9.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "stack_of_test_papers",
+      "at": [
+       1.6,
+       -6.2
+      ],
+      "y": 2.8,
+      "yaw": 4
+     },
+     {
+      "prop": "glass_jar_with_lid",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.8,
+      "yaw": 0
+     },
+     {
+      "prop": "golden_cheese_slice",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.95,
+      "yaw": 12
+     }
+    ],
+    "look": "INTERIOR_NEUTRAL",
+    "actors": [
+     {
+      "character": "cheese",
+      "pos": [
+       -5,
+       3.2
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "smug"
+       },
+       {
+        "f": 55,
+        "v": "happyArcs"
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         -5,
+         3.2
+        ]
+       },
+       {
+        "f": 101,
+        "pos": [
+         -1.2,
+         -4
+        ]
+       }
+      ],
+      "talk": [
+       [
+        0,
+        11
+       ],
+       [
+        28,
+        33
+       ],
+       [
+        33,
+        37
+       ],
+       [
+        37,
+        46
+       ],
+       [
+        46,
+        50
+       ],
+       [
+        50,
+        60
+       ],
+       [
+        74,
+        78
+       ],
+       [
+        78,
+        81
+       ],
+       [
+        81,
+        99
+       ],
+       [
+        99,
+        102
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        3.5,
+        4.8,
+        8.2
+       ],
+       "target": [
+        -4.5,
+        3.8,
+        2.5
+       ]
+      },
+      {
+       "f": 101,
+       "pos": [
+        3.8,
+        4.6,
+        2.2
+       ],
+       "target": [
+        -1.2,
+        3.7,
+        -4.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0,
+      2,
+      -2
+     ],
+     "extent": 28
+    },
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#eef4ff",
+       "ground": "#a89278",
+       "intensity": 1.8
+      },
+      "key": {
+       "color": "#fff2d8",
+       "intensity": 2.4,
+       "from": [
+        -0.6,
+        0.75,
+        0.65
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.22,
+       "radius": 0.55,
+       "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1.05,
+       "contrast": 1.02,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "03_swap_apple",
+    "frames": 123,
+    "set": "kitchen",
+    "setParams": {
+     "chairs": [],
+     "table": null
+    },
+    "props": [
+     {
+      "prop": "wooden_table",
+      "at": [
+       0,
+       -6.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       0,
+       -9.8
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       -5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       -5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "bookshelf_with_books",
+      "at": [
+       11.2,
+       -5.2
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "potted_plant",
+      "at": [
+       -11.5,
+       -9.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "stack_of_test_papers",
+      "at": [
+       1.6,
+       -6.2
+      ],
+      "y": 2.8,
+      "yaw": 4
+     },
+     {
+      "prop": "red_apple",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.8,
+      "yaw": 0
+     }
+    ],
+    "look": "INTERIOR_NEUTRAL",
+    "actors": [
+     {
+      "character": "cheese",
+      "pos": [
+       -1.4,
+       -4.4
+      ],
+      "yaw": 12,
+      "clips": [
+       {
+        "clip": "presentPlate",
+        "at": 0
+       },
+       {
+        "clip": "handUpQuick",
+        "at": 70
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "bigHappy"
+       },
+       {
+        "f": 60,
+        "v": "smug"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        10
+       ],
+       [
+        22,
+        27
+       ],
+       [
+        27,
+        32
+       ],
+       [
+        32,
+        36
+       ],
+       [
+        36,
+        47
+       ],
+       [
+        60,
+        70
+       ],
+       [
+        70,
+        83
+       ],
+       [
+        83,
+        91
+       ],
+       [
+        91,
+        101
+       ],
+       [
+        101,
+        109
+       ],
+       [
+        109,
+        114
+       ],
+       [
+        114,
+        123
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 48,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        3.4,
+        4.6,
+        2.6
+       ],
+       "target": [
+        -1,
+        3.8,
+        -5.2
+       ]
+      },
+      {
+       "f": 122,
+       "pos": [
+        2.8,
+        4.5,
+        1.8
+       ],
+       "target": [
+        -1.1,
+        3.8,
+        -5.4
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0,
+      2,
+      -2
+     ],
+     "extent": 28
+    },
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#eef4ff",
+       "ground": "#a89278",
+       "intensity": 1.8
+      },
+      "key": {
+       "color": "#fff2d8",
+       "intensity": 2.4,
+       "from": [
+        -0.6,
+        0.75,
+        0.65
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.22,
+       "radius": 0.55,
+       "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1.05,
+       "contrast": 1.02,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
+      }
+     }
+    },
+    "motionBlur": "off"
+   },
+   {
+    "id": "04_caught_shocked",
+    "frames": 100,
+    "set": "kitchen",
+    "setParams": {
+     "chairs": [],
+     "table": null
+    },
+    "props": [
+     {
+      "prop": "wooden_table",
+      "at": [
+       0,
+       -6.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       0,
+       -9.8
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       -5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       -5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "student_desk",
+      "at": [
+       5.5,
+       3.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "chair",
+      "at": [
+       5.5,
+       6.4
+      ],
+      "yaw": 180
+     },
+     {
+      "prop": "bookshelf_with_books",
+      "at": [
+       11.2,
+       -5.2
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "potted_plant",
+      "at": [
+       -11.5,
+       -9.5
+      ],
+      "yaw": 0
+     },
+     {
+      "prop": "stack_of_test_papers",
+      "at": [
+       1.6,
+       -6.2
+      ],
+      "y": 2.8,
+      "yaw": 4
+     },
+     {
+      "prop": "red_apple",
+      "at": [
+       -1.4,
+       -6.3
+      ],
+      "y": 2.8,
+      "yaw": 0
+     }
+    ],
+    "look": "INTERIOR_NEUTRAL",
+    "actors": [
+     {
+      "character": "cheese",
+      "pos": [
+       -1.4,
+       -4.4
+      ],
+      "yaw": 8,
+      "clips": [
+       {
+        "clip": "shrugOut",
+        "at": 4
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 45,
+        "v": "nervous"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        13
+       ],
+       [
+        27,
+        36
+       ],
+       [
+        36,
+        47
+       ],
+       [
+        47,
+        59
+       ],
+       [
+        61,
+        66
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.8,
+        4.7,
+        3.8
+       ],
+       "target": [
+        -1.3,
+        4.2,
+        -4.5
+       ]
+      },
+      {
+       "f": 99,
+       "pos": [
+        1.4,
+        4.7,
+        3.1
+       ],
+       "target": [
+        -1.3,
+        4.2,
+        -4.5
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 0,
+       "f1": 10,
+       "ampDeg": [
+        0.4,
+        0.4
+       ],
+       "mode": "alt",
+       "decay": 0.75
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0,
+      2,
+      -2
+     ],
+     "extent": 28
+    },
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#eef4ff",
+       "ground": "#a89278",
+       "intensity": 1.8
+      },
+      "key": {
+       "color": "#fff2d8",
+       "intensity": 2.4,
+       "from": [
+        -0.6,
+        0.75,
+        0.65
+       ],
+       "shadow": true
+      }
+     },
+     "post": {
+      "toneMapping": "none",
+      "exposure": 1,
+      "bloom": {
+       "strength": 0.22,
+       "radius": 0.55,
+       "threshold": 0.95
+      },
+      "ao": {
+       "radius": 1.2,
+       "intensity": 1
+      },
+      "grade": {
+       "saturation": 1.05,
+       "contrast": 1.02,
+       "lift": [
+        0,
+        0,
+        0
+       ],
+       "gain": [
+        1,
+        1,
+        1
+       ],
+       "gamma": 1,
+       "vignette": 0
+      }
+     }
+    },
+    "motionBlur": "off"
+   }
+  ],
+  "cast": {
+   "cheese": {
+    "skin": "#f6efe6",
+    "glossy": true,
+    "hair": {
+     "style": "spikyTop",
+     "color": "#ffb800"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "hoodie",
+      "color": "#ffc41a",
+      "dots": "#f48c14",
+      "motif": "cheese",
+      "strings": true
+     },
+     "sleeves": {
+      "color": "#ffc41a",
+      "cuff": "#f6efe6",
+      "dots": "#f48c14"
+     },
+     "legs": {
+      "color": "#18181d",
+      "shoes": "#ffc41a",
+      "accent": "#ffc41a",
+      "print": "cheese"
+     }
+    }
+   }
+  }
+ },
+ "captions": [
+  {
+   "w": "Cheese",
+   "f": 0
+  },
+  {
+   "w": "watch",
+   "f": 23
+  },
+  {
+   "w": "the",
+   "f": 31
+  },
+  {
+   "w": "room",
+   "f": 37
+  },
+  {
+   "w": "for",
+   "f": 43
+  },
+  {
+   "w": "one",
+   "f": 48
+  },
+  {
+   "w": "minute",
+   "f": 55
+  },
+  {
+   "w": "do",
+   "f": 71
+  },
+  {
+   "w": "not",
+   "f": 78
+  },
+  {
+   "w": "touch",
+   "f": 89
+  },
+  {
+   "w": "my",
+   "f": 101
+  },
+  {
+   "w": "desk",
+   "f": 107
+  },
+  {
+   "w": "I'm",
+   "f": 135
+  },
+  {
+   "w": "not",
+   "f": 140
+  },
+  {
+   "w": "touching",
+   "f": 144
+  },
+  {
+   "w": "the",
+   "f": 153
+  },
+  {
+   "w": "desk",
+   "f": 157
+  },
+  {
+   "w": "I'm",
+   "f": 181
+  },
+  {
+   "w": "just",
+   "f": 185
+  },
+  {
+   "w": "inspecting",
+   "f": 188
+  },
+  {
+   "w": "the",
+   "f": 206
+  },
+  {
+   "w": "jar",
+   "f": 209
+  },
+  {
+   "w": "just",
+   "f": 231
+  },
+  {
+   "w": "a",
+   "f": 236
+  },
+  {
+   "w": "quick",
+   "f": 241
+  },
+  {
+   "w": "swap",
+   "f": 245
+  },
+  {
+   "w": "one",
+   "f": 269
+  },
+  {
+   "w": "shiny",
+   "f": 279
+  },
+  {
+   "w": "red",
+   "f": 292
+  },
+  {
+   "w": "apple",
+   "f": 300
+  },
+  {
+   "w": "instead",
+   "f": 310
+  },
+  {
+   "w": "of",
+   "f": 318
+  },
+  {
+   "w": "golden",
+   "f": 323
+  },
+  {
+   "w": "Cheese",
+   "f": 332
+  },
+  {
+   "w": "totally",
+   "f": 359
+  },
+  {
+   "w": "normal",
+   "f": 368
+  },
+  {
+   "w": "apple",
+   "f": 379
+  },
+  {
+   "w": "right",
+   "f": 393
+  }
+ ],
+ "audio": "audio/dont-touch-the-desk.wav"
+}

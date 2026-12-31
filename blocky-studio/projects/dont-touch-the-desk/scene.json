@@ -1,0 +1,108 @@
+{
+  "id": "classroom_dont_touch_desk",
+  "kind": "indoor",
+  "bounds": { "width": 30, "depth": 26, "height": 12 },
+  "palette": {
+    "floor": "#c6a47a",
+    "wall": "#e9e0cf",
+    "baseboard": "#7c5838",
+    "ceiling": "#f5f2eb"
+  },
+  "objects": [
+    {
+      "id": "teacher_desk",
+      "prop": "wooden_table",
+      "mount": { "type": "floor", "x": 0, "z": -6.5, "rotY": 0 }
+    },
+    {
+      "id": "teacher_chair",
+      "prop": "chair",
+      "mount": { "type": "floor", "x": 0, "z": -9.8, "rotY": 0 }
+    },
+    {
+      "id": "student_desk_cheese",
+      "prop": "student_desk",
+      "mount": { "type": "floor", "x": -5.5, "z": 3.5, "rotY": 0 }
+    },
+    {
+      "id": "student_chair_cheese",
+      "prop": "chair",
+      "mount": { "type": "floor", "x": -5.5, "z": 6.4, "rotY": 180 }
+    },
+    {
+      "id": "student_desk_right",
+      "prop": "student_desk",
+      "mount": { "type": "floor", "x": 5.5, "z": 3.5, "rotY": 0 }
+    },
+    {
+      "id": "student_chair_right",
+      "prop": "chair",
+      "mount": { "type": "floor", "x": 5.5, "z": 6.4, "rotY": 180 }
+    },
+    {
+      "id": "classroom_bookshelf",
+      "prop": "bookshelf_with_books",
+      "mount": { "type": "floor", "x": 11.2, "z": -5.2, "rotY": -90 }
+    },
+    {
+      "id": "corner_plant",
+      "prop": "potted_plant",
+      "mount": { "type": "floor", "x": -11.5, "z": -9.5, "rotY": 0 }
+    },
+    {
+      "id": "main_blackboard",
+      "prop": "blackboard_with_tray",
+      "mount": { "type": "wall", "wall": "north", "offset": 0, "heightY": 5.8 }
+    },
+    {
+      "id": "classroom_clock",
+      "prop": "wall_clock",
+      "mount": { "type": "wall", "wall": "north", "offset": 8.0, "heightY": 8.4 }
+    },
+    {
+      "id": "wall_poster",
+      "prop": "poster_frame",
+      "mount": { "type": "wall", "wall": "north", "offset": -8.2, "heightY": 6.2 }
+    },
+    {
+      "id": "window_west_1",
+      "prop": "window_frame",
+      "mount": { "type": "wall", "wall": "west", "offset": -3.0, "heightY": 6.0 }
+    },
+    {
+      "id": "window_west_2",
+      "prop": "window_frame",
+      "mount": { "type": "wall", "wall": "west", "offset": 4.2, "heightY": 6.0 }
+    },
+    {
+      "id": "classroom_door",
+      "prop": "door_frame",
+      "mount": { "type": "wall", "wall": "east", "offset": 4.5, "heightY": 0 }
+    },
+    {
+      "id": "ceiling_light_main",
+      "prop": "ceiling_lamp",
+      "mount": { "type": "ceiling", "x": 0, "z": -1.5 }
+    },
+    {
+      "id": "cheese_jar",
+      "prop": "glass_jar_with_lid",
+      "mount": { "type": "on_surface", "target": "teacher_desk", "offsetX": -1.4, "offsetZ": 0.2 }
+    },
+    {
+      "id": "jar_cheese_slice",
+      "prop": "golden_cheese_slice",
+      "mount": { "type": "on_surface", "target": "cheese_jar", "offsetX": 0, "offsetZ": 0 }
+    },
+    {
+      "id": "test_papers",
+      "prop": "stack_of_test_papers",
+      "mount": { "type": "on_surface", "target": "teacher_desk", "offsetX": 1.6, "offsetZ": 0.3 }
+    },
+    {
+      "id": "decoy_apple",
+      "prop": "red_apple",
+      "mount": { "type": "on_surface", "target": "teacher_desk", "offsetX": -1.4, "offsetZ": 0.2 }
+    }
+  ]
+}

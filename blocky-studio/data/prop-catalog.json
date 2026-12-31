@@ -97,6 +97,30 @@
       "approxSize": [3.2, 1.4, 3.2],
       "supportedMounts": ["ceiling"],
       "tags": ["lighting", "lamp", "ceiling", "indoor"]
+    },
+    {
+      "id": "golden_cheese_slice",
+      "category": "dressing",
+      "file": "src/engine/props/dressing/golden_cheese_slice.ts",
+      "approxSize": [0.7, 0.56, 0.22],
+      "supportedMounts": ["on_surface", "held"],
+      "tags": ["cheese", "story_prop", "food", "classroom", "kitchen"]
+    },
+    {
+      "id": "red_apple",
+      "category": "dressing",
+      "file": "src/engine/props/dressing/red_apple.ts",
+      "approxSize": [0.72, 0.72, 0.72],
+      "supportedMounts": ["on_surface", "held"],
+      "tags": ["apple", "food", "story_prop", "classroom", "desk"]
+    },
+    {
+      "id": "stack_of_test_papers",
+      "category": "dressing",
+      "file": "src/engine/props/dressing/stack_of_test_papers.ts",
+      "approxSize": [1.45, 0.3, 1.9],
+      "supportedMounts": ["on_surface", "held"],
+      "tags": ["papers", "test", "school", "classroom", "desk"]
     }
   ]
 }

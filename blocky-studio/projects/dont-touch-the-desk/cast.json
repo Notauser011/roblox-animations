@@ -1,0 +1,12 @@
+{
+  "cheese": {
+    "skin": "#f6efe6",
+    "glossy": true,
+    "hair": { "style": "spikyTop", "color": "#ffb800" },
+    "outfit": {
+      "torso": { "kind": "hoodie", "color": "#ffc41a", "dots": "#f48c14", "motif": "cheese", "strings": true },
+      "sleeves": { "color": "#ffc41a", "dots": "#f48c14", "cuff": "#f6efe6" },
+      "legs": { "color": "#18181d", "accent": "#ffc41a", "print": "cheese", "shoes": "#ffc41a" }
+    }
+  }
+}

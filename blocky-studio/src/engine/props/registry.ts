@@ -15,6 +15,9 @@ import { buildDoorFrame } from "./architecture/door_frame";
 import { buildGlassJarWithLid } from "./dressing/glass_jar_with_lid";
 import { buildPottedPlant } from "./dressing/potted_plant";
 import { buildCeilingLamp } from "./lighting/ceiling_lamp";
+import { buildGoldenCheeseSlice } from "./dressing/golden_cheese_slice";
+import { buildRedApple } from "./dressing/red_apple";
+import { buildStackOfTestPapers } from "./dressing/stack_of_test_papers";
 
 export type PropFactory = (params?: Record<string, any>) => THREE.Group;
 
@@ -31,6 +34,9 @@ const proceduralBuilders = new Map<string, PropFactory>([
   ["glass_jar_with_lid", buildGlassJarWithLid],
   ["potted_plant", buildPottedPlant],
   ["ceiling_lamp", buildCeilingLamp],
+  ["golden_cheese_slice", buildGoldenCheeseSlice],
+  ["red_apple", buildRedApple],
+  ["stack_of_test_papers", buildStackOfTestPapers],
 ]);
 
 export function listRegisteredProps(): string[] {
