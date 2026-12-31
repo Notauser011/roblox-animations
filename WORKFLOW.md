@@ -10,6 +10,7 @@ Always read `STATUS.md` first before doing anything. After completing any step (
 - **Zero Floating Objects:** All placed props go through `placeProps()`, which automatically Box3-grounds every object to `y = 0` via `groundToY()`. Never pass arbitrary floating `y` offsets unless intentionally hanging/mounted.
 - **Growing 3D Prop Library:** Before building a Short, check `blocky-studio/src/engine/props/LIBRARY.md`. Whenever a Short needs a new prop, register it in `blocky-studio/src/engine/props/index.ts` and log it in `LIBRARY.md` so the library grows permanently.
 - **Glossy Cheese Mascot:** Default hero uses `blocky-studio/data/main-character.json` with `"glossy": true` (`MeshPhysicalMaterial` toy-vinyl clearcoat finish in `src/engine/avatar/build.ts`).
+- **Visible Speaking Characters:** Every character with spoken dialogue in `script.txt` MUST be spawned as a visible 3D character rig in the scene (with distinct outfit, hair, and accessories) unless explicitly tagged `narrator_only: true`. Never leave the camera staring at an empty desk while someone speaks.
 - **Auto Project Naming:** When the user picks an idea number (e.g., `Build #3`), automatically create a clean 2–3 word lowercase hyphenated slug from the title (strip emojis/articles, e.g., `"The Shadow Bell 🔔"` -> `shadow-bell`). If that folder already exists in `blocky-studio/projects/`, append `-2`. Do NOT ask the user for a project name.
 
 ---

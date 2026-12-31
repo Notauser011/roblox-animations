@@ -53,7 +53,8 @@ export class Avatar {
     this.lean.add(torso);
 
     const armM = bodyMat({ map: armSide(outfit, skin) }), armTop = bodyMat({ color: outfit.sleeves?.color ?? outfit.torso.color }), hand = bodyMat({ color: skin });
-    const legM = bodyMat({ map: legSide(outfit, skin) }), legTop = bodyMat({ color: outfit.legs.color }), sole = bodyMat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    const legPlain = bodyMat({ map: legSide(outfit, skin, false) }), legMotif = bodyMat({ map: legSide(outfit, skin, true) });
+    const legTop = bodyMat({ color: outfit.legs.color }), sole = bodyMat({ color: outfit.legs.shoes ?? "#0c0a0e" });
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
@@ -64,7 +65,9 @@ export class Avatar {
       this.shoulder[s].add(arm);
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
-      const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
+      // Mini brown-outlined cheese wedge ONLY on the front (+Z) of the character's left thigh (s === "L")
+      const legFront = s === "L" ? legMotif : legPlain;
+      const leg = shadow(new THREE.Mesh(LEG, [legPlain, legPlain, legTop, sole, legFront, legPlain]));
       leg.position.y = -1;
       this.hip[s].add(leg);
       this.lean.add(this.hip[s]);

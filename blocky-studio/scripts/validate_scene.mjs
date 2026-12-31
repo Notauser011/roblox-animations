@@ -102,7 +102,53 @@ for (let i = 0; i < floorBoxes.length; i++) {
   }
 }
 
-console.log(`Validated: ${path.relative(studioRoot, scenePath)} (${objects.length} objects)`);
+// 4. Character-vs-furniture collision check across story timeline (if story.json exists)
+const CHAR_RADIUS = 0.45;
+const storyArg = process.argv[3];
+const autoStoryPath = storyArg
+  ? path.resolve(process.cwd(), storyArg)
+  : path.join(path.dirname(scenePath), "story.json");
+
+let collisionChecks = 0;
+if (fs.existsSync(autoStoryPath)) {
+  const story = JSON.parse(fs.readFileSync(autoStoryPath, "utf8"));
+  for (const shot of story.shots ?? []) {
+    for (const actor of shot.actors ?? []) {
+      const seatedOn = actor.seatedOn ?? null;
+      const pts = [];
+      if (Array.isArray(actor.path) && actor.path.length) {
+        for (const p of actor.path) pts.push(p);
+      } else if (Array.isArray(actor.pos) && Array.isArray(actor.to)) {
+        const steps = 16;
+        for (let k = 0; k <= steps; k++) {
+          const u = k / steps;
+          pts.push([actor.pos[0] + (actor.to[0] - actor.pos[0]) * u, actor.pos[1] + (actor.to[1] - actor.pos[1]) * u]);
+        }
+      } else if (Array.isArray(actor.pos)) {
+        pts.push(actor.pos);
+      }
+      for (const [ax, az] of pts) {
+        collisionChecks++;
+        for (const box of floorBoxes) {
+          if (seatedOn && box.id === seatedOn) continue;
+          if (
+            ax > box.minX - CHAR_RADIUS &&
+            ax < box.maxX + CHAR_RADIUS &&
+            az > box.minZ - CHAR_RADIUS &&
+            az < box.maxZ + CHAR_RADIUS
+          ) {
+            errors.push(
+              `[${shot.id}] Character "${actor.character}" at (${ax.toFixed(2)}, ${az.toFixed(2)}) collides with furniture "${box.id}" (bounds x:[${box.minX.toFixed(2)},${box.maxX.toFixed(2)}] z:[${box.minZ.toFixed(2)},${box.maxZ.toFixed(2)}]).`,
+            );
+            break;
+          }
+        }
+      }
+    }
+  }
+}
+
+console.log(`Validated: ${path.relative(studioRoot, scenePath)} (${objects.length} objects, ${collisionChecks} actor-timeline samples)`);
 if (warnings.length) {
   console.log(`Warnings (${warnings.length}):`);
   for (const w of warnings) console.log(`  WARN: ${w}`);
@@ -115,4 +161,4 @@ if (errors.length) {
   }
   process.exit(1);
 }
-console.log("PASS: zero floating objects, valid catalog entries, complete architectural shell.");
+console.log("PASS: zero floating objects, zero character-furniture collisions, valid catalog entries, complete architectural shell.");

@@ -1,12 +1,21 @@
 {
   "cheese": {
-    "skin": "#f6efe6",
+    "skin": "#F7F1E6",
     "glossy": true,
-    "hair": { "style": "spikyTop", "color": "#ffb800" },
+    "hair": { "style": "spikyTop", "color": "#FFC815" },
     "outfit": {
-      "torso": { "kind": "hoodie", "color": "#ffc41a", "dots": "#f48c14", "motif": "cheese", "strings": true },
-      "sleeves": { "color": "#ffc41a", "dots": "#f48c14", "cuff": "#f6efe6" },
-      "legs": { "color": "#18181d", "accent": "#ffc41a", "print": "cheese", "shoes": "#ffc41a" }
+      "torso": { "kind": "hoodie", "color": "#FFC41A", "dots": "#F48C14", "motif": "cheese", "strings": true },
+      "sleeves": { "color": "#FFC41A", "length": 0.78, "dots": "#F48C14" },
+      "legs": { "color": "#1C1C22", "accent": "#FFC41A", "print": "cheese", "shoes": "#FFC41A" }
+    }
+  },
+  "teacher": {
+    "skin": "#E6C7A8",
+    "hair": { "style": "sidePart", "color": "#4A3728" },
+    "outfit": {
+      "torso": { "kind": "coat", "color": "#4B6478", "trim": "#E8E2D6" },
+      "sleeves": { "color": "#4B6478", "length": 0.8 },
+      "legs": { "color": "#2C2E35", "accent": "#6E5844", "shoes": "#3B2F28" }
     }
   }
 }

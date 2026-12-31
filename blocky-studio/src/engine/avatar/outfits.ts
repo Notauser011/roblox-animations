@@ -49,21 +49,25 @@ const dots = (g: CanvasRenderingContext2D, S: number, color: string, cells = 5, 
 };
 
 /** the cheese wedge motif of the studio's main character, drawn centred at u = 0.5 */
-const cheeseWedge = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, line: string, holes: string, glow?: string) => {
+const cheeseWedge = (g: CanvasRenderingContext2D, cx: number, cy: number, w: number, outline = "#662C00", fill = "#FFC815", holes = "#E58A0A") => {
   const s = w;
-  if (glow) { g.strokeStyle = glow; g.lineWidth = s * 0.09; g.beginPath(); g.moveTo(cx - s * 0.5, cy + s * 0.30); g.lineTo(cx + s * 0.5, cy + s * 0.30); g.stroke(); }
-  g.fillStyle = glow ?? line;
-  g.beginPath(); // triangle: tall side on the left, point to the right
+  g.save();
+  g.lineJoin = "round";
+  g.lineWidth = Math.max(2, s * 0.075);
+  g.strokeStyle = outline;
+  g.fillStyle = fill;
+  g.beginPath();
   g.moveTo(cx - s * 0.52, cy + s * 0.30);
   g.lineTo(cx - s * 0.52, cy - s * 0.34);
   g.lineTo(cx + s * 0.52, cy + s * 0.30);
   g.closePath();
   g.fill();
-  if (glow) { g.fillStyle = "#e8b21c"; g.beginPath(); g.moveTo(cx - s * 0.44, cy + s * 0.23); g.lineTo(cx - s * 0.44, cy - s * 0.26); g.lineTo(cx + s * 0.44, cy + s * 0.23); g.closePath(); g.fill(); }
+  g.stroke();
   g.fillStyle = holes;
-  for (const [hx, hy, hr] of [[-0.30, 0.10, 0.07], [-0.12, -0.08, 0.09], [0.06, 0.12, 0.06], [0.22, -0.02, 0.075], [0.32, 0.16, 0.05]] as const) {
+  for (const [hx, hy, hr] of [[-0.28, 0.08, 0.075], [-0.10, -0.06, 0.085], [0.06, 0.13, 0.06], [0.22, 0.06, 0.07]] as const) {
     g.beginPath(); g.arc(cx + hx * s, cy + hy * s, hr * s, 0, Math.PI * 2); g.fill();
   }
+  g.restore();
 };
 
 const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
@@ -86,15 +90,9 @@ export const torsoFront = (p: TorsoPrint) =>
     const S = 512;
     body(g, S, p);
     if (p.kind === "hoodie") {
-      // chest motif with an outline plate, plus two drawstrings hanging from the collar
-      if (p.motif !== "none") cheeseWedge(g, 0.5 * S, 0.42 * S, 0.52 * S, "#8a5a10", "#e8a80e", "#8a5a10");
-      if (p.strings !== false) {
-        g.strokeStyle = "#f2ede4"; g.lineWidth = 0.018 * S;
-        for (const u of [0.40, 0.60]) {
-          g.beginPath(); g.moveTo(u * S, 0.02 * S); g.lineTo(u * S, 0.16 * S); g.stroke();
-          g.fillStyle = "#f2ede4"; g.beginPath(); g.arc(u * S, 0.175 * S, 0.012 * S, 0, Math.PI * 2); g.fill();
-        }
-      }
+      // prominent dark-brown-outlined (#662C00) Swiss cheese wedge centered on chest
+      // (3D white cylindrical drawstrings + aglets are mounted in build.ts so they don't double up)
+      if (p.motif !== "none") cheeseWedge(g, 0.5 * S, 0.5 * S, 0.62 * S, "#662C00", "#FFC815", "#E58A0A");
     }
     if (p.kind === "varsity") {
       const trim = p.trim ?? "#f2efec";
@@ -127,30 +125,53 @@ export const torsoSide = (p: TorsoPrint) =>
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
   });
 
-/** one arm side face (1x2 studs, v = 0 at the shoulder) */
+/** one arm side face (1x2 studs, v = 0 at the shoulder). Bottom ~22% is solid pale cream hand matching head skin tone (no white wrist stripes). */
 export const armSide = (o: Outfit, skin: string) => {
   const s = o.sleeves ?? { color: o.torso.color };
   return tex("as" + JSON.stringify(s) + skin, 128, 256, (g) => {
-    const len = s.length ?? 1;
+    const len = s.length ?? 0.78;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
     if ("dots" in s && s.dots) { g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); dots(g, 256, s.dots, 3, 0.08); g.restore(); }
-    if (s.cuff) {
-      g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
-      g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
-    }
   });
 };
 
-/** one leg side face (1x2 studs, v = 0 at the hip) */
-export const legSide = (o: Outfit, skin: string) =>
-  tex("ls" + JSON.stringify(o.legs) + skin, 128, 256, (g) => {
+/** one leg side face (1x2 studs, v = 0 at the hip). showMotif puts the mini cheese wedge ONLY on the front of the left thigh. */
+export const legSide = (o: Outfit, skin: string, showMotif = false) =>
+  tex("ls" + JSON.stringify(o.legs) + skin + (showMotif ? "M" : "N"), 128, 256, (g) => {
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
-    g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
+    g.fillStyle = o.legs.color === "#18181d" ? "#1C1C22" : o.legs.color;
+    g.fillRect(0, 0, 128, 256 * len);
     const L = o.legs;
-    if (L.accent) { g.fillStyle = L.accent; g.fillRect(0, 256 * 0.06 * len, 128, 256 * 0.035); } // waistband stripe
-    if (L.print === "cheese") cheeseWedge(g, 64, 256 * 0.62 * len, 54, L.accent ?? "#e8a80e", "#171310", L.accent);
+    if (L.print === "cheese") {
+      // subtle dark-grey wavy bands
+      g.strokeStyle = "#2E2E38";
+      g.lineWidth = 6;
+      for (const y of [0.28, 0.56, 0.76]) {
+        g.beginPath();
+        g.moveTo(0, 256 * y);
+        g.quadraticCurveTo(32, 256 * (y - 0.03), 64, 256 * y);
+        g.quadraticCurveTo(96, 256 * (y + 0.03), 128, 256 * y);
+        g.stroke();
+      }
+      // yellow angled hip-pocket trim
+      if (L.accent) {
+        g.strokeStyle = L.accent;
+        g.lineWidth = 7;
+        g.beginPath();
+        g.moveTo(0, 256 * 0.06);
+        g.lineTo(128, 256 * 0.14);
+        g.stroke();
+        // yellow ankle cuff
+        g.fillStyle = L.accent;
+        g.fillRect(0, 256 * 0.85, 128, 256 * 0.05);
+      }
+      if (showMotif) cheeseWedge(g, 64, 256 * 0.36 * len, 58, "#662C00", "#FFC815", "#E58A0A");
+    } else if (L.accent) {
+      g.fillStyle = L.accent;
+      g.fillRect(0, 256 * 0.06 * len, 128, 256 * 0.035);
+    }
     g.fillStyle = L.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
   });
 

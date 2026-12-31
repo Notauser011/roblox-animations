@@ -600,10 +600,14 @@ export const groundToY = (obj: THREE.Object3D, targetY = 0) => {
   if (Number.isFinite(b.min.y)) obj.position.y += targetY - b.min.y;
 };
 
+import { hasRegisteredProp, buildProp } from "./registry";
+
 /** place a shot's "props" list into the scene; per-prop params ride through passthrough */
 export const placeProps = (scene: THREE.Scene, list: { prop: string; at: [number, number]; y?: number; yaw?: number; scale?: number }[] | undefined) => {
   for (const q of list ?? []) {
-    const g = props.get(q.prop)(q as Record<string, any>);
+    const g = hasRegisteredProp(q.prop)
+      ? buildProp(q.prop, q as Record<string, any>)
+      : props.get(q.prop)(q as Record<string, any>);
     g.position.set(q.at[0], 0, q.at[1]);
     g.rotation.y = THREE.MathUtils.degToRad(q.yaw ?? 0);
     if (q.scale && q.scale !== 1) g.scale.setScalar(q.scale);

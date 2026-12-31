@@ -29,16 +29,19 @@ CLASSROOM_LOOK = {
 }
 
 BASE_PROPS = [
-    {"prop": "table", "at": [0, -6.5], "yaw": 0},
+    {"prop": "wooden_table", "at": [0, -6.5], "yaw": 0},
     {"prop": "chair", "at": [0, -9.8], "yaw": 0},
-    {"prop": "desk", "at": [-5.5, 3.5], "yaw": 0},
+    {"prop": "student_desk", "at": [-5.5, 3.5], "yaw": 0},
     {"prop": "chair", "at": [-5.5, 6.4], "yaw": 180},
-    {"prop": "desk", "at": [5.5, 3.5], "yaw": 0},
+    {"prop": "student_desk", "at": [5.5, 3.5], "yaw": 0},
     {"prop": "chair", "at": [5.5, 6.4], "yaw": 180},
-    {"prop": "bookshelf", "at": [11.2, -5.2], "yaw": -90},
-    {"prop": "flowerPot", "at": [-11.5, -9.5], "yaw": 0},
-    {"prop": "doorFrame", "at": [13.5, 3.5], "yaw": -90},
-    {"prop": "signBoard", "at": [0, -10.6], "y": 4.2, "yaw": 0},
+    {"prop": "bookshelf_with_books", "at": [11.2, -5.2], "yaw": -90},
+    {"prop": "potted_plant", "at": [-11.5, -9.5], "yaw": 0},
+    {"prop": "door_frame", "at": [13.5, 3.5], "yaw": -90},
+    {"prop": "blackboard_with_tray", "at": [0, -12.6], "y": 4.2, "yaw": 0},
+    {"prop": "glass_jar_with_lid", "at": [-1.4, -6.3], "y": 2.6, "yaw": 0},
+    {"prop": "golden_cheese_slice", "at": [-1.4, -6.3], "y": 2.75, "yaw": 15},
+    {"prop": "stack_of_test_papers", "at": [1.6, -6.2], "y": 2.6, "yaw": -6},
 ]
 
 def shot(sid, cue, actors, camera, extra_props=(), sfx=()):
@@ -72,36 +75,46 @@ def filter_sfx(*items):
     return [x for x in items if x]
 
 shots = [
-    # Beat 1 (0-6s): Wide shot of Cheese at student desk; jar + test papers on teacher's desk.
+    # Beat 1 (0-6s): Wide shot — visible Teacher beside teacher's desk warning Cheese before exiting.
     shot(
         "01_warning_wide",
         0,
-        [{
-            "character": "cheese",
-            "pos": [-5.5, 5.0],
-            "yaw": 15,
-            "faces": [{"f": 0, "v": "neutralTalk"}, {"f": 45, "v": "worried"}],
-            "clips": [{"clip": "rest", "at": 0}],
-            "talk": True,
-        }],
+        [
+            {
+                "character": "teacher",
+                "pos": [4.8, -5.0],
+                "to": [10.5, 2.0],
+                "yaw": -45,
+                "faces": [{"f": 0, "v": "angryTalk"}, {"f": 55, "v": "blank"}],
+                "clips": [{"clip": "pointRight", "at": 0}, {"clip": "walk", "at": 45}],
+                "talk": True,
+            },
+            {
+                "character": "cheese",
+                "pos": [-2.2, 3.5],
+                "yaw": 25,
+                "faces": [{"f": 0, "v": "happy"}, {"f": 45, "v": "worried"}],
+                "clips": [{"clip": "rest", "at": 0}],
+                "talk": False,
+            },
+        ],
         {
             "fov": 52,
             "keys": [
-                {"u": 0, "pos": [1.5, 6.2, 13.5], "target": [-1.2, 3.6, -2.5]},
-                {"u": 1, "pos": [0.8, 5.8, 11.8], "target": [-1.0, 3.5, -3.2], "ease": "linear"},
+                {"u": 0, "pos": [1.5, 6.2, 13.5], "target": [-0.5, 3.6, -2.5]},
+                {"u": 1, "pos": [0.8, 5.8, 11.8], "target": [-0.8, 3.5, -3.2], "ease": "linear"},
             ],
         },
         extra_props=[],
         sfx=filter_sfx(ev("bell_pop", 0, -4)),
     ),
-    # Beat 2 (6-13s): Medium close-up — Cheese sneaks over to the teacher's desk.
+    # Beat 2 (6-13s): Medium close-up — Cheese routes cleanly around student desks to front of teacher's desk.
     shot(
         "02_sneak_over",
         11,
         [{
             "character": "cheese",
-            "pos": [-5.0, 3.2],
-            "to": [-1.2, -4.0],
+            "path": [[-2.2, 3.5], [-2.0, 0.5], [-1.5, -2.5], [-1.2, -3.6]],
             "faces": [{"f": 0, "v": "smug"}, {"f": 55, "v": "happyArcs"}],
             "clips": [{"clip": "walk", "at": 0}],
             "talk": True,
@@ -109,21 +122,21 @@ shots = [
         {
             "fov": 48,
             "keys": [
-                {"u": 0, "pos": [3.5, 4.8, 8.2], "target": [-4.5, 3.8, 2.5]},
-                {"u": 1, "pos": [3.8, 4.6, 2.2], "target": [-1.2, 3.7, -4.2], "ease": "linear"},
+                {"u": 0, "pos": [3.5, 4.8, 8.2], "target": [-2.5, 3.8, 2.0]},
+                {"u": 1, "pos": [3.8, 4.6, 2.2], "target": [-1.2, 3.7, -4.0], "ease": "linear"},
             ],
         },
         extra_props=[],
         sfx=filter_sfx(ev("whoosh_quick", 0, -4), ev("pop_soft_in", 20, -4)),
     ),
-    # Beat 3 (13-20s): Cheese holds the jar and places a red apple on the teacher's desk.
+    # Beat 3 (13-20s): Cheese stands cleanly in front of teacher's desk (zero clipping) and places the red apple.
     shot(
         "03_swap_apple",
         21,
         [{
             "character": "cheese",
-            "pos": [-1.4, -4.4],
-            "yaw": 12,
+            "pos": [-1.2, -3.6],
+            "yaw": 180,
             "faces": [{"f": 0, "v": "bigHappy"}, {"f": 60, "v": "smug"}],
             "clips": [{"clip": "presentPlate", "at": 0}, {"clip": "handUpQuick", "at": 70}],
             "talk": True,
@@ -135,30 +148,41 @@ shots = [
                 {"u": 1, "pos": [2.8, 4.5, 1.8], "target": [-1.1, 3.8, -5.4], "ease": "linear"},
             ],
         },
-        extra_props=[],
+        extra_props=[{"prop": "red_apple", "at": [-0.3, -6.3], "y": 2.6, "yaw": 0}],
         sfx=filter_sfx(ev("pop_b", 6, -3), ev("click", 25, -4)),
     ),
-    # Beat 4 (20-25s): Door clicks open — shocked Cheese hides the jar and defends the apple.
+    # Beat 4 (20-25s): Teacher steps back into the doorway — shocked Cheese defends the apple.
     shot(
         "04_caught_shocked",
         33,
-        [{
-            "character": "cheese",
-            "pos": [-1.4, -4.4],
-            "yaw": 8,
-            "faces": [{"f": 0, "v": "hollowShock"}, {"f": 45, "v": "nervous"}],
-            "clips": [{"clip": "shrugOut", "at": 4}],
-            "talk": True,
-        }],
+        [
+            {
+                "character": "teacher",
+                "pos": [10.5, 2.5],
+                "to": [7.5, 1.0],
+                "yaw": -110,
+                "faces": [{"f": 0, "v": "angryFrown"}, {"f": 40, "v": "shocked"}],
+                "clips": [{"clip": "walk", "at": 0}],
+                "talk": True,
+            },
+            {
+                "character": "cheese",
+                "pos": [-1.2, -3.6],
+                "yaw": 35,
+                "faces": [{"f": 0, "v": "shocked"}, {"f": 45, "v": "nervous"}],
+                "clips": [{"clip": "shrugOut", "at": 4}],
+                "talk": True,
+            },
+        ],
         {
             "fov": 46,
             "keys": [
-                {"u": 0, "pos": [1.8, 4.7, 3.8], "target": [-1.3, 4.2, -4.5]},
-                {"u": 1, "pos": [1.4, 4.7, 3.1], "target": [-1.3, 4.2, -4.5], "ease": "linear"},
+                {"u": 0, "pos": [2.2, 4.7, 4.6], "target": [1.0, 4.0, -3.2]},
+                {"u": 1, "pos": [1.8, 4.7, 3.8], "target": [0.8, 4.0, -3.5], "ease": "linear"},
             ],
             "shake": [{"f0": 0, "f1": 10, "ampDeg": [0.4, 0.4], "mode": "alt", "decay": 0.75}],
         },
-        extra_props=[],
+        extra_props=[{"prop": "red_apple", "at": [-0.3, -6.3], "y": 2.6, "yaw": 0}],
         sfx=filter_sfx(ev("click", 0, 0), ev("bell_pop", 2, -2)),
     ),
 ]

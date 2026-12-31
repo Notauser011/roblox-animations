@@ -63,19 +63,43 @@ export const buildHair = (style: HairStyle, color: string) => {
     case "curly": // H07
       for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
       break;
-    case "spikyTop": { // H08: glossy layered golden-yellow anime hair locks sweeping across forehead & crown
-      const glossyBase = new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.24 });
-      const glossyTip = new THREE.MeshPhysicalMaterial({ color: "#ffe040", roughness: 0.24, metalness: 0.06, clearcoat: 0.65, clearcoatRoughness: 0.2 });
-      add(grp, cap(R + 0.02, 0.42, 18), glossyBase, [0, 0.88, -0.02]);
-      // Layered crown spikes
+    case "spikyTop": { // H08: 28 overlapping wide curved tapered blade/leaf-shaped 3D anime locks (NO dome cap, NO orange dots)
+      const hairMain = new THREE.MeshStandardMaterial({ color: "#FFC815", roughness: 0.35, metalness: 0.04 });
+      const hairUnder = new THREE.MeshStandardMaterial({ color: "#E5940A", roughness: 0.38, metalness: 0.04 });
+      const makeBladeLock = (len: number, width: number, thick: number, bend: number) => {
+        const geo = new THREE.BoxGeometry(width, len, thick, 2, 6, 1);
+        const pos = geo.getAttribute("position");
+        for (let i = 0; i < pos.count; i++) {
+          const y = pos.getY(i);
+          const t = (y + len / 2) / len; // 0 = base, 1 = tip
+          const taper = Math.pow(1 - t, 0.72);
+          pos.setX(i, pos.getX(i) * (0.28 + 0.85 * Math.sin(Math.min(1, t) * Math.PI * 0.85)) * taper + 0.02);
+          pos.setZ(i, pos.getZ(i) * (0.35 + 0.65 * taper) + bend * t * t);
+          pos.setY(i, y + len / 2); // pivot at base
+        }
+        geo.computeVertexNormals();
+        return geo;
+      };
+      // Layer 1: 8 forehead & temple bangs sweeping downward across the forehead above ^^ eyes
       for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI * 2) / 8;
-        const m = i % 2 === 0 ? glossyBase : glossyTip;
-        add(grp, spike, m, [Math.cos(a) * 0.34, 1.24, Math.sin(a) * 0.34], [Math.sin(a) * 0.45, a, -Math.cos(a) * 0.45], [1.15, 1.45, 0.95]);
+        const a = -1.25 + (i / 7) * 2.5;
+        const lock = makeBladeLock(0.68 + (i % 2) * 0.08, 0.34, 0.14, 0.18);
+        const m = i % 3 === 1 ? hairUnder : hairMain;
+        add(grp, lock, m, [Math.sin(a) * 0.56, 1.06, Math.cos(a) * 0.54], [2.45 + (i % 2) * 0.12, a, -Math.sin(a) * 0.18]);
       }
-      // Sweeping forehead bangs
-      for (const [x, rz] of [[-0.32, 0.38], [0, 0.14], [0.3, -0.28]] as const) {
-        add(grp, spike, glossyTip, [x, 1.0, 0.48], [1.35, 0, rz], [1.1, 1.15, 0.72]);
+      // Layer 2: 11 mid-crown flare chunky angled locks fanning outward around sides and back
+      for (let i = 0; i < 11; i++) {
+        const a = (i / 11) * Math.PI * 2;
+        const lock = makeBladeLock(0.76 + (i % 3) * 0.08, 0.42, 0.16, 0.24);
+        const m = i % 2 === 0 ? hairMain : hairUnder;
+        add(grp, lock, m, [Math.sin(a) * 0.44, 1.02, Math.cos(a) * 0.44], [0.85 + Math.cos(a) * 0.18, a, -Math.sin(a) * 0.16]);
+      }
+      // Layer 3: 9 upper crown spikes radiating out from the top center
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2 + 0.2;
+        const lock = makeBladeLock(0.72 + (i % 2) * 0.14, 0.38, 0.15, 0.28);
+        const m = i % 3 === 0 ? hairUnder : hairMain;
+        add(grp, lock, m, [Math.sin(a) * 0.18, 1.12, Math.cos(a) * 0.18], [0.42, a, 0]);
       }
       break;
     }

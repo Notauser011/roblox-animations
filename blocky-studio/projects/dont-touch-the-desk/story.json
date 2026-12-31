@@ -76,16 +76,49 @@
       "motionBlur": "off",
       "actors": [
         {
-          "character": "cheese",
+          "character": "teacher",
           "pos": [
-            -5.5,
-            5.0
+            4.8,
+            -5.0
           ],
-          "yaw": 15,
+          "to": [
+            10.5,
+            2.0
+          ],
+          "yaw": -45,
           "faces": [
             {
               "f": 0,
-              "v": "neutralTalk"
+              "v": "angryTalk"
+            },
+            {
+              "f": 55,
+              "v": "blank"
+            }
+          ],
+          "clips": [
+            {
+              "clip": "pointRight",
+              "at": 0
+            },
+            {
+              "clip": "walk",
+              "at": 45
+            }
+          ],
+          "talk": true
+        },
+        {
+          "character": "cheese",
+          "pos": [
+            -2.2,
+            3.5
+          ],
+          "yaw": 25,
+          "faces": [
+            {
+              "f": 0,
+              "v": "happy"
             },
             {
               "f": 45,
@@ -98,12 +131,12 @@
               "at": 0
             }
           ],
-          "talk": true
+          "talk": false
         }
       ],
       "props": [
         {
-          "prop": "table",
+          "prop": "wooden_table",
           "at": [
             0,
             -6.5
@@ -119,7 +152,7 @@
           "yaw": 0
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             -5.5,
             3.5
@@ -135,7 +168,7 @@
           "yaw": 180
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             5.5,
             3.5
@@ -151,7 +184,7 @@
           "yaw": 180
         },
         {
-          "prop": "bookshelf",
+          "prop": "bookshelf_with_books",
           "at": [
             11.2,
             -5.2
@@ -159,7 +192,7 @@
           "yaw": -90
         },
         {
-          "prop": "flowerPot",
+          "prop": "potted_plant",
           "at": [
             -11.5,
             -9.5
@@ -167,7 +200,7 @@
           "yaw": 0
         },
         {
-          "prop": "doorFrame",
+          "prop": "door_frame",
           "at": [
             13.5,
             3.5
@@ -175,13 +208,40 @@
           "yaw": -90
         },
         {
-          "prop": "signBoard",
+          "prop": "blackboard_with_tray",
           "at": [
             0,
-            -10.6
+            -12.6
           ],
           "y": 4.2,
           "yaw": 0
+        },
+        {
+          "prop": "glass_jar_with_lid",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.6,
+          "yaw": 0
+        },
+        {
+          "prop": "golden_cheese_slice",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.75,
+          "yaw": 15
+        },
+        {
+          "prop": "stack_of_test_papers",
+          "at": [
+            1.6,
+            -6.2
+          ],
+          "y": 2.6,
+          "yaw": -6
         }
       ],
       "camera": {
@@ -195,7 +255,7 @@
               13.5
             ],
             "target": [
-              -1.2,
+              -0.5,
               3.6,
               -2.5
             ]
@@ -208,7 +268,7 @@
               11.8
             ],
             "target": [
-              -1.0,
+              -0.8,
               3.5,
               -3.2
             ],
@@ -293,13 +353,23 @@
       "actors": [
         {
           "character": "cheese",
-          "pos": [
-            -5.0,
-            3.2
-          ],
-          "to": [
-            -1.2,
-            -4.0
+          "path": [
+            [
+              -2.2,
+              3.5
+            ],
+            [
+              -2.0,
+              0.5
+            ],
+            [
+              -1.5,
+              -2.5
+            ],
+            [
+              -1.2,
+              -3.6
+            ]
           ],
           "faces": [
             {
@@ -322,7 +392,7 @@
       ],
       "props": [
         {
-          "prop": "table",
+          "prop": "wooden_table",
           "at": [
             0,
             -6.5
@@ -338,7 +408,7 @@
           "yaw": 0
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             -5.5,
             3.5
@@ -354,7 +424,7 @@
           "yaw": 180
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             5.5,
             3.5
@@ -370,7 +440,7 @@
           "yaw": 180
         },
         {
-          "prop": "bookshelf",
+          "prop": "bookshelf_with_books",
           "at": [
             11.2,
             -5.2
@@ -378,7 +448,7 @@
           "yaw": -90
         },
         {
-          "prop": "flowerPot",
+          "prop": "potted_plant",
           "at": [
             -11.5,
             -9.5
@@ -386,7 +456,7 @@
           "yaw": 0
         },
         {
-          "prop": "doorFrame",
+          "prop": "door_frame",
           "at": [
             13.5,
             3.5
@@ -394,13 +464,40 @@
           "yaw": -90
         },
         {
-          "prop": "signBoard",
+          "prop": "blackboard_with_tray",
           "at": [
             0,
-            -10.6
+            -12.6
           ],
           "y": 4.2,
           "yaw": 0
+        },
+        {
+          "prop": "glass_jar_with_lid",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.6,
+          "yaw": 0
+        },
+        {
+          "prop": "golden_cheese_slice",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.75,
+          "yaw": 15
+        },
+        {
+          "prop": "stack_of_test_papers",
+          "at": [
+            1.6,
+            -6.2
+          ],
+          "y": 2.6,
+          "yaw": -6
         }
       ],
       "camera": {
@@ -414,9 +511,9 @@
               8.2
             ],
             "target": [
-              -4.5,
+              -2.5,
               3.8,
-              2.5
+              2.0
             ]
           },
           {
@@ -429,7 +526,7 @@
             "target": [
               -1.2,
               3.7,
-              -4.2
+              -4.0
             ],
             "ease": "linear"
           }
@@ -518,10 +615,10 @@
         {
           "character": "cheese",
           "pos": [
-            -1.4,
-            -4.4
+            -1.2,
+            -3.6
           ],
-          "yaw": 12,
+          "yaw": 180,
           "faces": [
             {
               "f": 0,
@@ -547,7 +644,7 @@
       ],
       "props": [
         {
-          "prop": "table",
+          "prop": "wooden_table",
           "at": [
             0,
             -6.5
@@ -563,7 +660,7 @@
           "yaw": 0
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             -5.5,
             3.5
@@ -579,7 +676,7 @@
           "yaw": 180
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             5.5,
             3.5
@@ -595,7 +692,7 @@
           "yaw": 180
         },
         {
-          "prop": "bookshelf",
+          "prop": "bookshelf_with_books",
           "at": [
             11.2,
             -5.2
@@ -603,7 +700,7 @@
           "yaw": -90
         },
         {
-          "prop": "flowerPot",
+          "prop": "potted_plant",
           "at": [
             -11.5,
             -9.5
@@ -611,7 +708,7 @@
           "yaw": 0
         },
         {
-          "prop": "doorFrame",
+          "prop": "door_frame",
           "at": [
             13.5,
             3.5
@@ -619,12 +716,48 @@
           "yaw": -90
         },
         {
-          "prop": "signBoard",
+          "prop": "blackboard_with_tray",
           "at": [
             0,
-            -10.6
+            -12.6
           ],
           "y": 4.2,
+          "yaw": 0
+        },
+        {
+          "prop": "glass_jar_with_lid",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.6,
+          "yaw": 0
+        },
+        {
+          "prop": "golden_cheese_slice",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.75,
+          "yaw": 15
+        },
+        {
+          "prop": "stack_of_test_papers",
+          "at": [
+            1.6,
+            -6.2
+          ],
+          "y": 2.6,
+          "yaw": -6
+        },
+        {
+          "prop": "red_apple",
+          "at": [
+            -0.3,
+            -6.3
+          ],
+          "y": 2.6,
           "yaw": 0
         }
       ],
@@ -741,16 +874,45 @@
       "motionBlur": "off",
       "actors": [
         {
-          "character": "cheese",
+          "character": "teacher",
           "pos": [
-            -1.4,
-            -4.4
+            10.5,
+            2.5
           ],
-          "yaw": 8,
+          "to": [
+            7.5,
+            1.0
+          ],
+          "yaw": -110,
           "faces": [
             {
               "f": 0,
-              "v": "hollowShock"
+              "v": "angryFrown"
+            },
+            {
+              "f": 40,
+              "v": "shocked"
+            }
+          ],
+          "clips": [
+            {
+              "clip": "walk",
+              "at": 0
+            }
+          ],
+          "talk": true
+        },
+        {
+          "character": "cheese",
+          "pos": [
+            -1.2,
+            -3.6
+          ],
+          "yaw": 35,
+          "faces": [
+            {
+              "f": 0,
+              "v": "shocked"
             },
             {
               "f": 45,
@@ -768,7 +930,7 @@
       ],
       "props": [
         {
-          "prop": "table",
+          "prop": "wooden_table",
           "at": [
             0,
             -6.5
@@ -784,7 +946,7 @@
           "yaw": 0
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             -5.5,
             3.5
@@ -800,7 +962,7 @@
           "yaw": 180
         },
         {
-          "prop": "desk",
+          "prop": "student_desk",
           "at": [
             5.5,
             3.5
@@ -816,7 +978,7 @@
           "yaw": 180
         },
         {
-          "prop": "bookshelf",
+          "prop": "bookshelf_with_books",
           "at": [
             11.2,
             -5.2
@@ -824,7 +986,7 @@
           "yaw": -90
         },
         {
-          "prop": "flowerPot",
+          "prop": "potted_plant",
           "at": [
             -11.5,
             -9.5
@@ -832,7 +994,7 @@
           "yaw": 0
         },
         {
-          "prop": "doorFrame",
+          "prop": "door_frame",
           "at": [
             13.5,
             3.5
@@ -840,12 +1002,48 @@
           "yaw": -90
         },
         {
-          "prop": "signBoard",
+          "prop": "blackboard_with_tray",
           "at": [
             0,
-            -10.6
+            -12.6
           ],
           "y": 4.2,
+          "yaw": 0
+        },
+        {
+          "prop": "glass_jar_with_lid",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.6,
+          "yaw": 0
+        },
+        {
+          "prop": "golden_cheese_slice",
+          "at": [
+            -1.4,
+            -6.3
+          ],
+          "y": 2.75,
+          "yaw": 15
+        },
+        {
+          "prop": "stack_of_test_papers",
+          "at": [
+            1.6,
+            -6.2
+          ],
+          "y": 2.6,
+          "yaw": -6
+        },
+        {
+          "prop": "red_apple",
+          "at": [
+            -0.3,
+            -6.3
+          ],
+          "y": 2.6,
           "yaw": 0
         }
       ],
@@ -855,27 +1053,27 @@
           {
             "u": 0,
             "pos": [
-              1.8,
+              2.2,
               4.7,
-              3.8
+              4.6
             ],
             "target": [
-              -1.3,
-              4.2,
-              -4.5
+              1.0,
+              4.0,
+              -3.2
             ]
           },
           {
             "u": 1,
             "pos": [
-              1.4,
+              1.8,
               4.7,
-              3.1
+              3.8
             ],
             "target": [
-              -1.3,
-              4.2,
-              -4.5
+              0.8,
+              4.0,
+              -3.5
             ],
             "ease": "linear"
           }
