@@ -14,7 +14,7 @@
     },
     "props": [
      {
-      "prop": "wooden_table",
+      "prop": "table",
       "at": [
        0,
        -6.5
@@ -30,7 +30,7 @@
       "yaw": 0
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        -5.5,
        3.5
@@ -46,7 +46,7 @@
       "yaw": 180
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        5.5,
        3.5
@@ -62,7 +62,7 @@
       "yaw": 180
      },
      {
-      "prop": "bookshelf_with_books",
+      "prop": "bookshelf",
       "at": [
        11.2,
        -5.2
@@ -70,7 +70,7 @@
       "yaw": -90
      },
      {
-      "prop": "potted_plant",
+      "prop": "flowerPot",
       "at": [
        -11.5,
        -9.5
@@ -78,31 +78,30 @@
       "yaw": 0
      },
      {
-      "prop": "stack_of_test_papers",
+      "prop": "doorFrame",
+      "at": [
+       13.5,
+       3.5
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "signBoard",
+      "at": [
+       0,
+       -10.6
+      ],
+      "y": 4.2,
+      "yaw": 0
+     },
+     {
+      "prop": "tray",
       "at": [
        1.6,
        -6.2
       ],
       "y": 2.8,
       "yaw": 4
-     },
-     {
-      "prop": "glass_jar_with_lid",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.8,
-      "yaw": 0
-     },
-     {
-      "prop": "golden_cheese_slice",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.95,
-      "yaw": 12
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -278,7 +277,7 @@
     },
     "props": [
      {
-      "prop": "wooden_table",
+      "prop": "table",
       "at": [
        0,
        -6.5
@@ -294,7 +293,7 @@
       "yaw": 0
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        -5.5,
        3.5
@@ -310,7 +309,7 @@
       "yaw": 180
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        5.5,
        3.5
@@ -326,7 +325,7 @@
       "yaw": 180
      },
      {
-      "prop": "bookshelf_with_books",
+      "prop": "bookshelf",
       "at": [
        11.2,
        -5.2
@@ -334,7 +333,7 @@
       "yaw": -90
      },
      {
-      "prop": "potted_plant",
+      "prop": "flowerPot",
       "at": [
        -11.5,
        -9.5
@@ -342,31 +341,30 @@
       "yaw": 0
      },
      {
-      "prop": "stack_of_test_papers",
+      "prop": "doorFrame",
+      "at": [
+       13.5,
+       3.5
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "signBoard",
+      "at": [
+       0,
+       -10.6
+      ],
+      "y": 4.2,
+      "yaw": 0
+     },
+     {
+      "prop": "tray",
       "at": [
        1.6,
        -6.2
       ],
       "y": 2.8,
       "yaw": 4
-     },
-     {
-      "prop": "glass_jar_with_lid",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.8,
-      "yaw": 0
-     },
-     {
-      "prop": "golden_cheese_slice",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.95,
-      "yaw": 12
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -553,7 +551,7 @@
     },
     "props": [
      {
-      "prop": "wooden_table",
+      "prop": "table",
       "at": [
        0,
        -6.5
@@ -569,7 +567,7 @@
       "yaw": 0
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        -5.5,
        3.5
@@ -585,7 +583,7 @@
       "yaw": 180
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        5.5,
        3.5
@@ -601,7 +599,7 @@
       "yaw": 180
      },
      {
-      "prop": "bookshelf_with_books",
+      "prop": "bookshelf",
       "at": [
        11.2,
        -5.2
@@ -609,7 +607,7 @@
       "yaw": -90
      },
      {
-      "prop": "potted_plant",
+      "prop": "flowerPot",
       "at": [
        -11.5,
        -9.5
@@ -617,22 +615,30 @@
       "yaw": 0
      },
      {
-      "prop": "stack_of_test_papers",
+      "prop": "doorFrame",
+      "at": [
+       13.5,
+       3.5
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "signBoard",
+      "at": [
+       0,
+       -10.6
+      ],
+      "y": 4.2,
+      "yaw": 0
+     },
+     {
+      "prop": "tray",
       "at": [
        1.6,
        -6.2
       ],
       "y": 2.8,
       "yaw": 4
-     },
-     {
-      "prop": "red_apple",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.8,
-      "yaw": 0
      }
     ],
     "look": "INTERIOR_NEUTRAL",
@@ -816,7 +822,7 @@
     },
     "props": [
      {
-      "prop": "wooden_table",
+      "prop": "table",
       "at": [
        0,
        -6.5
@@ -832,7 +838,7 @@
       "yaw": 0
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        -5.5,
        3.5
@@ -848,7 +854,7 @@
       "yaw": 180
      },
      {
-      "prop": "student_desk",
+      "prop": "desk",
       "at": [
        5.5,
        3.5
@@ -864,7 +870,7 @@
       "yaw": 180
      },
      {
-      "prop": "bookshelf_with_books",
+      "prop": "bookshelf",
       "at": [
        11.2,
        -5.2
@@ -872,7 +878,7 @@
       "yaw": -90
      },
      {
-      "prop": "potted_plant",
+      "prop": "flowerPot",
       "at": [
        -11.5,
        -9.5
@@ -880,22 +886,30 @@
       "yaw": 0
      },
      {
-      "prop": "stack_of_test_papers",
+      "prop": "doorFrame",
+      "at": [
+       13.5,
+       3.5
+      ],
+      "yaw": -90
+     },
+     {
+      "prop": "signBoard",
+      "at": [
+       0,
+       -10.6
+      ],
+      "y": 4.2,
+      "yaw": 0
+     },
+     {
+      "prop": "tray",
       "at": [
        1.6,
        -6.2
       ],
       "y": 2.8,
       "yaw": 4
-     },
-     {
-      "prop": "red_apple",
-      "at": [
-       -1.4,
-       -6.3
-      ],
-      "y": 2.8,
-      "yaw": 0
      }
     ],
     "look": "INTERIOR_NEUTRAL",

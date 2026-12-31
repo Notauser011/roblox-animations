@@ -29,15 +29,16 @@ CLASSROOM_LOOK = {
 }
 
 BASE_PROPS = [
-    {"prop": "wooden_table", "at": [0, -6.5], "yaw": 0},
+    {"prop": "table", "at": [0, -6.5], "yaw": 0},
     {"prop": "chair", "at": [0, -9.8], "yaw": 0},
-    {"prop": "student_desk", "at": [-5.5, 3.5], "yaw": 0},
+    {"prop": "desk", "at": [-5.5, 3.5], "yaw": 0},
     {"prop": "chair", "at": [-5.5, 6.4], "yaw": 180},
-    {"prop": "student_desk", "at": [5.5, 3.5], "yaw": 0},
+    {"prop": "desk", "at": [5.5, 3.5], "yaw": 0},
     {"prop": "chair", "at": [5.5, 6.4], "yaw": 180},
-    {"prop": "bookshelf_with_books", "at": [11.2, -5.2], "yaw": -90},
-    {"prop": "potted_plant", "at": [-11.5, -9.5], "yaw": 0},
-    {"prop": "stack_of_test_papers", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
+    {"prop": "bookshelf", "at": [11.2, -5.2], "yaw": -90},
+    {"prop": "flowerPot", "at": [-11.5, -9.5], "yaw": 0},
+    {"prop": "doorFrame", "at": [13.5, 3.5], "yaw": -90},
+    {"prop": "signBoard", "at": [0, -10.6], "y": 4.2, "yaw": 0},
 ]
 
 def shot(sid, cue, actors, camera, extra_props=(), sfx=()):
@@ -91,8 +92,7 @@ shots = [
             ],
         },
         extra_props=[
-            {"prop": "glass_jar_with_lid", "at": [-1.4, -6.3], "y": 2.8, "yaw": 0},
-            {"prop": "golden_cheese_slice", "at": [-1.4, -6.3], "y": 2.95, "yaw": 12},
+            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
         ],
         sfx=filter_sfx(ev("bell_pop", 0, -4)),
     ),
@@ -116,8 +116,7 @@ shots = [
             ],
         },
         extra_props=[
-            {"prop": "glass_jar_with_lid", "at": [-1.4, -6.3], "y": 2.8, "yaw": 0},
-            {"prop": "golden_cheese_slice", "at": [-1.4, -6.3], "y": 2.95, "yaw": 12},
+            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
         ],
         sfx=filter_sfx(ev("whoosh_quick", 0, -4), ev("pop_soft_in", 20, -4)),
     ),
@@ -141,7 +140,7 @@ shots = [
             ],
         },
         extra_props=[
-            {"prop": "red_apple", "at": [-1.4, -6.3], "y": 2.8, "yaw": 0},
+            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
         ],
         sfx=filter_sfx(ev("pop_b", 6, -3), ev("click", 25, -4)),
     ),
@@ -166,7 +165,7 @@ shots = [
             "shake": [{"f0": 0, "f1": 10, "ampDeg": [0.4, 0.4], "mode": "alt", "decay": 0.75}],
         },
         extra_props=[
-            {"prop": "red_apple", "at": [-1.4, -6.3], "y": 2.8, "yaw": 0},
+            {"prop": "tray", "at": [1.6, -6.2], "y": 2.8, "yaw": 4},
         ],
         sfx=filter_sfx(ev("click", 0, 0), ev("bell_pop", 2, -2)),
     ),
